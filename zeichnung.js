@@ -11,12 +11,15 @@ export function masse(seiten) {
   return `${zahl.format(a / 10)} × ${zahl.format(b / 10)} × ${cm(c)}`;
 }
 
+/** Je größer die Bühne, desto mehr Rand bleibt um das Paket. Auf kleinen Bühnen füllt es den Platz. */
+const luftig = (platz) => Math.min(platz, 120 + platz * 0.4);
+
 /** aussen: Paketmaße in mm. innen: Produktmaße, wenn noch gepackt wird. form: quader, rolle oder sperrig. */
 export function zeichne(bild, aussen, innen, form) {
   const [breite, hoehe] = [bild.clientWidth || 500, bild.clientHeight || 300];
   const [L, B, H] = aussen;
   const rund = form === "rolle";
-  const m = Math.min((breite - 150) / ((L + B) * C), (hoehe - 84) / ((L + B) / 2 + H));
+  const m = Math.min(luftig(breite - 150) / ((L + B) * C), luftig(hoehe - 84) / ((L + B) / 2 + H));
   const [ox, oy] = [breite / 2 - ((L - B) * C * m) / 2, hoehe / 2 + 8 - (((L + B) / 2 - H) * m) / 2];
   const punkt = (x, y, z) => [ox + (x - y) * C * m, oy + ((x + y) / 2 - z) * m];
   const P = (...p) => punkt(...p).map((n) => n.toFixed(1)).join(" ");

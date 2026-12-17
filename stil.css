@@ -28,6 +28,8 @@ a { color: var(--akzent); }
 .marke.dp { background: #fc3; color: #000; } .marke.dhl { background: #fc3; color: #b00010; } .marke.hermes { background: #007aab; }
 .marke.gls { background: #021bad; } .marke.dpd { background: #dc0032; } .marke.ups { background: #351c15; color: #ffb500; } .marke.arriva { background: #004d9c; }
 
+/* Auf breiten Fenstern rücken beide Spalten zur Mitte, die Flächen reichen bis zum Rand. */
+.matte > * { width: 100%; max-width: 760px; margin-inline-start: auto; }
 /* Links: die Schneidematte mit allem zum Paket */
 #formular { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; }
 .matte { display: flex; flex-direction: column; gap: 18px; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 22px clamp(16px, 2.6vw, 40px); background: var(--matte); color: #fff; }
@@ -53,7 +55,7 @@ legend { padding: 0 0 4px; }
 .masse .f input { border-radius: 0; }
 .masse .f:first-child input { border-start-start-radius: 8px; border-end-start-radius: 8px; }
 .masse .f:nth-child(n + 3) input { border-start-end-radius: 8px; border-end-end-radius: 8px; }
-.buehne { position: relative; flex: 1 1 200px; min-height: 200px; }
+.buehne { position: relative; flex: 1 1 200px; min-height: 200px; max-height: 620px; }
 .buehne .wahl { position: absolute; top: 0; left: 0; grid-auto-columns: auto; }
 .buehne .wahl label { min-height: 38px; padding: 0 13px; font-size: 15px; }
 .satz { margin-top: 6px; min-height: 1.5em; }
@@ -134,6 +136,14 @@ dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } dt
 /* Datenschutz und Impressum */
 body.text { max-width: 44rem; margin: 0 auto; padding: 1.5rem 16px; } .text main { padding: 0; } .text h1 { margin: 1rem 0; font-size: 30px; } .text h2 { margin: 1.8rem 0 .4rem; } .text p { margin: .6rem 0; }
 
+/* Viel Platz: Antwort und Vergleich nebeneinander. Darüber hinaus wächst der Rand links und rechts gleich. */
+@media (min-width: 1760px) {
+  #formular { grid-template-columns: max(clamp(620px, 36vw, 840px), 50vw - 320px) minmax(0, 1fr); }
+  main { max-width: 1500px; }
+  .spalten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(48px, 4vw, 96px); align-items: start; }
+  .vergleichskopf { margin-top: 0; }
+  .wunsch .f, .haken { max-width: 270px; }
+}
 @media (max-width: 860px) {
   #formular { display: block; min-height: 0; }
   .matte { position: static; height: auto; } .buehne { flex: none; height: 230px; }

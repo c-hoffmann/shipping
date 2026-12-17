@@ -326,5 +326,7 @@
  "Zustellung vor 10:30 Uhr": "التوصيل قبل الساعة 10:30 صباحًا",
  "Zustellung vor 12 Uhr": "التوصيل قبل الساعة 12 ظهرًا",
  "Zustellung vor 9 Uhr": "التوصيل قبل الساعة 9 صباحًا",
- "zweiwellig": "كرتون مزدوج الطبقة"
+ "zweiwellig": "كرتون مزدوج الطبقة",
+ "Wie schwer ist es?": "كم وزنه؟",
+ "Es fehlt nur noch das Gewicht.": "بقي إدخال الوزن فقط."
 }

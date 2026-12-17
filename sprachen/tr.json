@@ -326,5 +326,7 @@
  "Zustellung vor 10:30 Uhr": "10.30’dan önce teslimat",
  "Zustellung vor 12 Uhr": "12.00’den önce teslimat",
  "Zustellung vor 9 Uhr": "9.00’dan önce teslimat",
- "zweiwellig": "çift oluklu"
+ "zweiwellig": "çift oluklu",
+ "Wie schwer ist es?": "Ağırlığı ne kadar?",
+ "Es fehlt nur noch das Gewicht.": "Yalnızca ağırlık eksik."
 }

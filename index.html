@@ -82,26 +82,31 @@
         <button type="button" id="mehrknopf" aria-expanded="false" aria-controls="mehr">Inhalt, Express, Versandtag</button>
       </div>
 
-      <div id="antwort" tabindex="-1" aria-live="polite">
-        <p class="wie" id="wie"></p><p class="preis" id="preis"></p><p class="womit" id="womit"></p><p class="leise" id="leistung"></p>
-      </div>
-      <div class="knoepfe" id="hauptknoepfe">
-        <span id="los"></span>
-        <button type="button" class="k2" id="anleitungsknopf"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 2l7 3.6v8.8L10 18l-7-3.6V5.6zM3 5.6l7 3.7 7-3.7M10 9.3V18M6.5 3.8l7 3.7"/></svg><span>Packanleitung</span></button>
-      </div>
-      <div id="ideen"></div>
+      <div class="spalten">
+        <div>
+          <div id="antwort" tabindex="-1" aria-live="polite">
+            <p class="wie" id="wie"></p><p class="preis" id="preis"></p><p class="womit" id="womit"></p><p class="leise" id="leistung"></p>
+          </div>
+          <div class="knoepfe" id="hauptknoepfe">
+            <span id="los"></span>
+            <button type="button" class="k2" id="anleitungsknopf"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 2l7 3.6v8.8L10 18l-7-3.6V5.6zM3 5.6l7 3.7 7-3.7M10 9.3V18M6.5 3.8l7 3.7"/></svg><span>Packanleitung</span></button>
+          </div>
+          <div id="ideen"></div>
 
-      <details id="leiter" class="klappe" hidden><summary>Mehr Sicherheit oder Tempo</summary><ol></ol></details>
-
-      <section id="vergleich" aria-labelledby="vergleich-titel">
-        <div class="vergleichskopf"><h2 id="vergleich-titel">Im Vergleich</h2>
-          <label id="sortierfeld"><span class="weg">Sortieren nach</span> <select id="sortierung"><option value="preis">nach Preis</option><option value="anbieter">nach Paketdienst</option><option value="absicherung">nach Absicherung</option></select></label></div>
-        <table><caption class="weg">Passende Tarife</caption>
-          <thead class="weg"><tr><th scope="col">Paketdienst</th><th scope="col">Tarif und Leistung</th><th scope="col">Preis</th><th scope="col">Details</th></tr></thead>
-          <tbody id="zeilen"></tbody></table>
-        <div class="knoepfe"><button type="button" class="k2" id="alle"></button><button type="button" class="k2" id="gleichwertige"></button><button type="button" class="k2" id="teilen">Link kopieren</button></div>
-      </section>
-      <details id="abgelehnt" class="klappe" hidden><summary>Was knapp nicht passt</summary><ul></ul></details>
+          <details id="leiter" class="klappe" hidden><summary>Mehr Sicherheit oder Tempo</summary><ol></ol></details>
+        </div>
+        <div>
+          <section id="vergleich" aria-labelledby="vergleich-titel">
+            <div class="vergleichskopf"><h2 id="vergleich-titel">Im Vergleich</h2>
+              <label id="sortierfeld"><span class="weg">Sortieren nach</span> <select id="sortierung"><option value="preis">nach Preis</option><option value="anbieter">nach Paketdienst</option><option value="absicherung">nach Absicherung</option></select></label></div>
+            <table><caption class="weg">Passende Tarife</caption>
+              <thead class="weg"><tr><th scope="col">Paketdienst</th><th scope="col">Tarif und Leistung</th><th scope="col">Preis</th><th scope="col">Details</th></tr></thead>
+              <tbody id="zeilen"></tbody></table>
+            <div class="knoepfe"><button type="button" class="k2" id="alle"></button><button type="button" class="k2" id="gleichwertige"></button><button type="button" class="k2" id="teilen">Link kopieren</button></div>
+          </section>
+          <details id="abgelehnt" class="klappe" hidden><summary>Was knapp nicht passt</summary><ul></ul></details>
+        </div>
+      </div>
       <details id="tarifliste" class="klappe"><summary>Alle Tarife nachschlagen</summary><div></div></details>
       <noscript><p>Der Rechner braucht JavaScript. Es kommt nur von dieser Seite und sendet keine Eingaben.</p></noscript>
     </main>

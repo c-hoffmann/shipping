@@ -22,7 +22,8 @@ const zustand = {
   daten: null, sprache: "de", modus: "packen", form: { fertig: "quader", packen: "quader" }, stufe: "normal", polster: SCHUTZ.normal.polster,
   dienste: [], werte: { fertig: leer(), packen: leer() }, einheit: "g", kartons: "", alle: false, gleichwertige: false, offen: null, heute: null,
 };
-let lage = null; // letzte vollständige Rechnung, für Packanleitung und Zeichnung
+let lage = null; // letzte vollständige Rechnung, für die Packanleitung
+let motiv = null; // was gezeichnet wird: { aussen, innen }, schon sobald die Maße stimmen
 
 const heute = () => {
   const d = new Date();
@@ -66,12 +67,10 @@ function leseEingabe() {
   };
   const inhalt = $("inhalt").value;
   const rest = { form: packen() ? "quader" : form(), inhalt: inhalt === "wertsachen" ? "ware" : inhalt, datum: $("datum").value || heute(), warenwert: Math.round((zahlen.wert ?? 0) * 100) };
-  if (fehler || fehlt) return { fehler, wahl, rest };
-  const roh = {
-    seiten: (rund() ? [zahlen.l, zahlen.d, zahlen.d] : [zahlen.l, zahlen.b, zahlen.h]).map((x) => aufGanze(x * 10)),
-    gewicht: aufGanze(zahlen.g * (zustand.einheit === "kg" ? 1000 : 1)),
-  };
-  return { roh, wahl, rest };
+  const masse = rund() ? [zahlen.l, zahlen.d, zahlen.d] : [zahlen.l, zahlen.b, zahlen.h];
+  const seiten = masse.every((x) => x > 0) ? masse.map((x) => aufGanze(x * 10)) : null;
+  if (fehler || fehlt) return { fehler, seiten, wahl, rest };
+  return { roh: { seiten, gewicht: aufGanze(zahlen.g * (zustand.einheit === "kg" ? 1000 : 1)) }, wahl, rest };
 }
 
 /** Schmuck, Uhren und Kunst: nur Dienste, die sie laut ihren Bedingungen bis zu diesem Wert annehmen. */
@@ -99,7 +98,8 @@ function zeige() {
   const beste = angebote.find((a) => a.gedeckt && !a.veraltet) ?? null;
   const kuenftig = kuenftigePreise(daten, sendung, wahl);
   lage = { daten, produkt: roh, polster: zustand.polster, paket, beste, rest, wahl };
-  zeichneLage();
+  motiv = { aussen: paket.seiten, innen: packen() ? roh.seiten : null };
+  zeichneMotiv();
   zeigeAntwort(beste, sendung, kuenftig);
   if (packen()) zeigePolster(preistreppe(roh, rest, wahl));
   zeigeIdeen(beste, sendung, wahl, roh);
@@ -108,8 +108,8 @@ function zeige() {
   zeigeAbgelehnte(abgelehnt, !angebote.length);
 }
 
-function zeichneLage() {
-  if (lage) return zeichne($("bild"), lage.paket.seiten, packen() ? lage.produkt.seiten : null, form());
+function zeichneMotiv() {
+  if (motiv) return zeichne($("bild"), motiv.aussen, motiv.innen, form());
   zeichne($("bild"), rund() ? [500, 90, 90] : [300, 200, 140], null, form());
   $("bild").classList.add("platzhalter");
   $("bild").setAttribute("aria-label", T("Maßstäbliche Zeichnung"));
@@ -146,16 +146,20 @@ function zeigeHinweise({ rest }) {
     el("button", { type: "button", class: "link", onclick: () => { $("datum").value = wechsel.tag; oeffneMehr(true); zeige(); } }, T("Mit diesen Preisen rechnen"))] : []));
 }
 
-function zeigeLeer({ fehler }) {
+/** Solange etwas fehlt: zeigen, was schon feststeht, und sagen, was noch gebraucht wird. */
+function zeigeLeer({ fehler, seiten }) {
   lage = null;
-  zeichneLage();
+  motiv = seiten && (packen() ? { aussen: packe({ seiten, gewicht: 0 }, zustand.polster).seiten, innen: seiten } : { aussen: seiten, innen: null });
+  zeichneMotiv();
+  const nurGewicht = Boolean(seiten) && !fehler;
   $("wie").textContent = "";
   $("preis").className = "preis wort";
-  $("preis").textContent = T(fehler ? "Fast fertig" : "Wie groß ist es?");
+  $("preis").textContent = T(fehler ? "Fast fertig" : nurGewicht ? "Wie schwer ist es?" : "Wie groß ist es?");
   $("womit").textContent = fehler ? T("Trage alle Maße und das Gewicht als Zahl ein, zum Beispiel {x}.", { x: zahl.format(12.5) })
-    : T("Trage Maße und Gewicht ein. Der günstigste Preis erscheint sofort.");
+    : nurGewicht ? T("Es fehlt nur noch das Gewicht.")
+      : T("Trage Maße und Gewicht ein. Der günstigste Preis erscheint sofort.");
   $("leistung").textContent = "";
-  $("leiste").replaceChildren(...(fehler ? [T("Angaben unvollständig")] : []));
+  $("leiste").replaceChildren(...(fehler ? [T("Angaben unvollständig")] : nurGewicht ? [T("Es fehlt nur noch das Gewicht.")] : []));
   $("stufenpreis").replaceChildren();
   $("polsterhinweis").textContent = "";
   $("ideen").replaceChildren();
@@ -164,7 +168,10 @@ function zeigeLeer({ fehler }) {
 }
 
 const schutztext = (a, v) => (v.schutz ? T(v.schutz.name) : a.haftung ? T("Haftung bis {p}", { p: euroRund(a.haftung) }) : T("keine Haftung"));
-const leistung = (a, v, spur) => reihe([T(ZIEL[a.zustellung]), schutztext(a, v), spur && T(SPUR[v.schutz?.verfolgung ?? a.verfolgung])]);
+/** Was dicker ist als 3,5 cm, passt kaum durch einen Briefschlitz. Dann verspricht die Seite nur die Adresse. */
+const BRIEFSCHLITZ = 35;
+const ziel = (a) => T(a.zustellung === "briefkasten" && Math.min(...lage.paket.seiten) > BRIEFSCHLITZ ? "an die Adresse" : ZIEL[a.zustellung]);
+const leistung = (a, v, spur) => reihe([ziel(a), schutztext(a, v), spur && T(SPUR[v.schutz?.verfolgung ?? a.verfolgung])]);
 const kauflink = (a, klasse) => a.link && extern(a.link, klasse, T("Weiter zu {x}", { x: a.anbieter }));
 
 function zeigeAntwort(beste, sendung, kuenftig) {
@@ -278,7 +285,7 @@ function zeigeLeiter(leiter) {
     const a = s.angebot;
     return el("li", {}, el("span", { class: "stufe" }, s.titel), el("strong", {}, euro(s.preis)),
       el("span", { class: "womit" }, marke(a.tarif.anbieter), tarifname(a.name)),
-      el("small", {}, reihe([T(ZIEL[a.zustellung]), s.schutz && T(s.schutz.name), T(KAUF[s.weg]), s.tempo > 0 && a.laufzeit && T(a.laufzeit)])));
+      el("small", {}, reihe([ziel(a), s.schutz && T(s.schutz.name), T(KAUF[s.weg]), s.tempo > 0 && a.laufzeit && T(a.laufzeit)])));
   }));
 }
 
@@ -604,13 +611,19 @@ function verbinde() {
     }
     oeffneMehr(auf);
   });
+  const breit = matchMedia("(min-width: 1760px)"); // dieselbe Grenze wie in stil.css: zwei Spalten, also gleich alle Angebote
+  zustand.alle = breit.matches;
+  breit.addEventListener("change", () => { zustand.alle = breit.matches; zeige(); });
   $("alle").addEventListener("click", () => { zustand.alle = !zustand.alle; zeige(); });
   $("gleichwertige").addEventListener("click", () => { zustand.gleichwertige = !zustand.gleichwertige; zeige(); });
   $("tarifliste").addEventListener("toggle", () => { if ($("tarifliste").open) zeigeTarifliste(); });
   $("teilen").addEventListener("click", teile);
-  $("leiste").addEventListener("click", () => $("antwort").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  $("leiste").addEventListener("click", () => {
+    if (!lage) return $("g").value ? $("l").focus() : $("g").focus();
+    $("antwort").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
   new IntersectionObserver(([x]) => { $("leiste").hidden = x.isIntersecting || x.boundingClientRect.top < 0; }).observe($("preis"));
-  new ResizeObserver(zeichneLage).observe($("bild"));
+  new ResizeObserver(zeichneMotiv).observe($("bild"));
   document.addEventListener("visibilitychange", folgeDemDatum);
   addEventListener("focus", folgeDemDatum);
   addEventListener("hashchange", async () => { if (location.hash.includes("=")) { await ausParametern(new URLSearchParams(location.hash.slice(1))); zeige(); } });

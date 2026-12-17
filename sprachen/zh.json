@@ -326,5 +326,7 @@
  "Zustellung vor 10:30 Uhr": "10:30 前送达",
  "Zustellung vor 12 Uhr": "12 点前送达",
  "Zustellung vor 9 Uhr": "9 点前送达",
- "zweiwellig": "双瓦楞"
+ "zweiwellig": "双瓦楞",
+ "Wie schwer ist es?": "重量是多少？",
+ "Es fehlt nur noch das Gewicht.": "只差重量了。"
 }

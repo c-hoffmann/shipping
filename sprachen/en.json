@@ -326,5 +326,7 @@
  "Zustellung vor 10:30 Uhr": "Delivery before 10:30 am",
  "Zustellung vor 12 Uhr": "Delivery before 12 noon",
  "Zustellung vor 9 Uhr": "Delivery before 9 am",
- "zweiwellig": "double-wall"
+ "zweiwellig": "double-wall",
+ "Wie schwer ist es?": "How heavy is it?",
+ "Es fehlt nur noch das Gewicht.": "Only the weight is missing."
 }

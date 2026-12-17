@@ -326,5 +326,7 @@
  "Zustellung vor 10:30 Uhr": "Livraison avant 10 h 30",
  "Zustellung vor 12 Uhr": "Livraison avant 12 h",
  "Zustellung vor 9 Uhr": "Livraison avant 9 h",
- "zweiwellig": "double cannelure"
+ "zweiwellig": "double cannelure",
+ "Wie schwer ist es?": "Combien pèse-t-il ?",
+ "Es fehlt nur noch das Gewicht.": "Il ne manque que le poids."
 }
