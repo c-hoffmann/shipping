@@ -16,7 +16,8 @@ const luftig = (platz) => Math.min(platz, 120 + platz * 0.4);
 
 /** aussen: Paketmaße in mm. innen: Produktmaße, wenn noch gepackt wird. form: quader, rolle oder sperrig. */
 export function zeichne(bild, aussen, innen, form) {
-  const [breite, hoehe] = [bild.clientWidth || 500, bild.clientHeight || 300];
+  const schrift = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16; // Beschriftung wächst mit der Seite
+  const [breite, hoehe] = [(bild.clientWidth || 500) / schrift, (bild.clientHeight || 300) / schrift];
   const [L, B, H] = aussen;
   const rund = form === "rolle";
   const m = Math.min(luftig(breite - 150) / ((L + B) * C), luftig(hoehe - 84) / ((L + B) / 2 + H));
