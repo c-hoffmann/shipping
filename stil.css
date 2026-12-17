@@ -42,7 +42,7 @@ h1 { flex: 1 1 8.125rem; font-size: 1.3125rem; line-height: 1.2; }
 .sprache { position: relative; display: flex; align-items: center; gap: .375rem; }
 .sprache select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; background: #fff; color: #122022; }
 .wahl { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 3px; border-radius: .5625rem; background: var(--mulde); }
-.wahl label { display: grid; place-items: center; min-height: 2.625rem; border-radius: .4375rem; font-weight: 600; line-height: 1.2; text-align: center; }
+.wahl label { display: grid; place-items: center; min-height: 2.625rem; border-radius: .4375rem; font-weight: 600; line-height: 1.2; text-align: center; transition: background-color .25s, color .25s; }
 .wahl label:has(:checked) { background: #fff; color: #0f3d42; }
 .felder { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: .875rem 1.625rem; }
 .f { display: grid; gap: .25rem; align-content: end; font-size: .875rem; }

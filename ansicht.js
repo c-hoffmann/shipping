@@ -16,6 +16,7 @@ const ZAHLFELDER = ["l", "b", "h", "d", "g", "wert"];
 const WUNSCHFELDER = ["zustellung", "weg", "inhalt", "tempo", "datum"];
 const STAND_WARNUNG_TAGE = 90;
 const KURZE_LISTE = 5;
+const GLEITDAUER = 650;
 
 const leer = () => Object.fromEntries(ZAHLFELDER.map((f) => [f, ""]));
 const zustand = {
@@ -24,6 +25,8 @@ const zustand = {
 };
 let lage = null; // letzte vollständige Rechnung, für die Packanleitung
 let motiv = null; // was gezeichnet wird: { aussen, innen }, schon sobald die Maße stimmen
+let gezeigt = null; // Zwischenstand, solange die Zeichnung zur neuen Größe gleitet
+let bild = 0; // nächstes Einzelbild der Bewegung
 
 const heute = () => {
   const d = new Date();
@@ -82,6 +85,8 @@ function erlaubteDienste(wert) {
 /* ---------- Anzeige ---------- */
 
 function zeige() {
+  cancelAnimationFrame(bild);
+  gezeigt = null;
   const eingabe = leseEingabe();
   zeigeBedienung();
   zeigeHinweise(eingabe);
@@ -109,10 +114,25 @@ function zeige() {
 }
 
 function zeichneMotiv() {
-  if (motiv) return zeichne($("bild"), motiv.aussen, motiv.innen, form());
+  const stand = gezeigt ?? motiv;
+  if (stand) return zeichne($("bild"), stand.aussen, stand.innen, form());
   zeichne($("bild"), rund() ? [500, 90, 90] : [300, 200, 140], null, form());
   $("bild").classList.add("platzhalter");
   $("bild").setAttribute("aria-label", T("Maßstäbliche Zeichnung"));
+}
+
+/** Lässt den Karton vom bisherigen Stand zur neuen Größe wachsen oder schrumpfen. Jede neue Eingabe beendet das in zeige(). */
+function gleite(von) {
+  if (!von?.innen || !motiv?.innen || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const start = performance.now();
+  const schritt = (jetzt) => {
+    const t = Math.min(1, Math.max(0, jetzt - start) / GLEITDAUER);
+    const anteil = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+    gezeigt = t < 1 ? { aussen: von.aussen.map((x, i) => x + (motiv.aussen[i] - x) * anteil), innen: motiv.innen } : null;
+    zeichneMotiv();
+    if (gezeigt) bild = requestAnimationFrame(schritt);
+  };
+  schritt(start);
 }
 
 function zeigeBedienung() {
@@ -589,7 +609,13 @@ function verbinde() {
     zeige();
   });
   // click statt input: Auch die schon markierte Stufe setzt ihr empfohlenes Polster.
-  $("stufen").addEventListener("click", ({ target: t }) => { if (t.name === "stufe") { setzeStufe(t.value); zeige(); } });
+  $("stufen").addEventListener("click", ({ target: t }) => { 
+    if (t.name !== "stufe") return;
+    const von = gezeigt ?? motiv;
+    setzeStufe(t.value);
+    zeige();
+    gleite(von);
+  });
   $("sprache").addEventListener("change", async ({ target: t }) => {
     await sprich(t.value);
     if (nurSprache()) history.replaceState(null, "", `#lang=${zustand.sprache}`);
