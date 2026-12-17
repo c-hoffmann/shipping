@@ -1,0 +1,150 @@
+:root {
+  color-scheme: light dark;
+  --matte: light-dark(#0f4a50, #0b3439); --raster: light-dark(#1f5a60, #16464c); --mulde: light-dark(#0b363b, #07272b); --auf-matte: #d9e8e9;
+  --grund: light-dark(#fff, #101819); --tinte: light-dark(#122022, #e9f1f1); --leise: light-dark(#52656a, #9fb2b5); --linie: light-dark(#dfe6e7, #27363a);
+  --ton: light-dark(#eef4f4, #18272b); --akzent: light-dark(#0f4a50, #d5e9ea); --auf-akzent: light-dark(#fff, #0c2a2e); --fokus: light-dark(#0f4a50, #8fd0d6);
+  --warnung: light-dark(#a3241c, #ff9c92); --kraft: #cf9f63; --kraft-dunkel: #b5844a; --kraft-hell: #e2b981; --band: #f4e3c3;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--grund); color: var(--tinte); font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; overflow-x: clip; }
+h1, h2, h3, p, ol, ul, dl, fieldset { margin: 0; }
+fieldset { border: 0; padding: 0; }
+button, input, select { font: inherit; color: inherit; }
+button, label, select, summary { cursor: pointer; }
+a { color: var(--akzent); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+#antwort:focus, .dlg h2:focus { outline: none; }
+.matte :focus-visible, .matte .wahl label:has(:focus-visible), .sprache:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+.weg, .wahl input, #dienste input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sprung { position: absolute; inset-inline-start: -99rem; }
+.sprung:focus { inset-inline-start: 8px; top: 8px; z-index: 9; padding: 10px 14px; background: var(--grund); color: var(--akzent); }
+.warnung { color: var(--warnung); }
+.leise { color: var(--leise); }
+.klein { font-size: 14px; }
+
+/* Farben der Paketdienste. DHL-Rot und Hermes-Blau sind für bessere Lesbarkeit etwas dunkler als die Hausfarben. */
+.marke { display: inline-grid; place-items: center; min-width: 74px; padding: 4px 9px; border-radius: 5px; background: #4a5a60; color: #fff; font-size: 14px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+.marke.dp { background: #fc3; color: #000; } .marke.dhl { background: #fc3; color: #b00010; } .marke.hermes { background: #007aab; }
+.marke.gls { background: #021bad; } .marke.dpd { background: #dc0032; } .marke.ups { background: #351c15; color: #ffb500; } .marke.arriva { background: #004d9c; }
+
+/* Links: die Schneidematte mit allem zum Paket */
+#formular { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; }
+.matte { display: flex; flex-direction: column; gap: 18px; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 22px clamp(16px, 2.6vw, 40px); background: var(--matte); color: #fff; }
+.kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+h1 { flex: 1 1 130px; font-size: 21px; line-height: 1.2; }
+.rechts { display: flex; flex: none; gap: 8px; margin-inline-start: auto; }
+.rechts button, .sprache { min-height: 44px; padding: 0 12px; border: 1px solid #ffffff80; border-radius: 8px; background: none; font-weight: 600; }
+.sprache { position: relative; display: flex; align-items: center; gap: 6px; }
+.sprache select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; background: #fff; color: #122022; }
+.wahl { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 3px; border-radius: 9px; background: var(--mulde); }
+.wahl label { display: grid; place-items: center; min-height: 42px; border-radius: 7px; font-weight: 600; line-height: 1.2; text-align: center; }
+.wahl label:has(:checked) { background: #fff; color: #0f3d42; }
+.felder { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px 26px; }
+.f { display: grid; gap: 4px; align-content: end; font-size: 14px; }
+.matte .f > span, .matte legend, .satz, .zeile { color: var(--auf-matte); font-size: 14px; }
+legend { padding: 0 0 4px; }
+.felder input { width: 100%; min-height: 46px; padding: 0 10px; border: 0; border-radius: 8px; background: #fff; color: #122022; font-size: 20px; font-weight: 650; }
+.felder [aria-invalid="true"] { box-shadow: inset 0 0 0 3px #d4382c; }
+.einheitszeile { display: flex; align-items: center; justify-content: space-between; gap: 4px; white-space: nowrap; }
+#einheit { height: 24px; padding: 0 2px; border: 0; border-radius: 5px; background: var(--mulde); color: #fff; font-size: 14px; color-scheme: dark; }
+/* Die Maße bilden einen zusammenhängenden Block, Gewicht und Wert stehen für sich. */
+.masse { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; }
+.masse .f input { border-radius: 0; }
+.masse .f:first-child input { border-start-start-radius: 8px; border-end-start-radius: 8px; }
+.masse .f:nth-child(n + 3) input { border-start-end-radius: 8px; border-end-end-radius: 8px; }
+.buehne { position: relative; flex: 1 1 200px; min-height: 200px; }
+.buehne .wahl { position: absolute; top: 0; left: 0; grid-auto-columns: auto; }
+.buehne .wahl label { min-height: 38px; padding: 0 13px; font-size: 15px; }
+.satz { margin-top: 6px; min-height: 1.5em; }
+.regler { margin-top: 10px; }
+.zeile { display: flex; justify-content: space-between; } .zeile b { color: #fff; font-size: 16px; }
+#polster { display: block; width: 100%; height: 30px; margin: 0; accent-color: #fff; }
+#stufenpreis { display: flex; gap: 2px; min-height: 24px; }
+#stufenpreis span { flex: 1 1 0; height: 24px; overflow: hidden; background: var(--mulde); color: var(--auf-matte); font-size: 13px; line-height: 24px; text-align: center; white-space: nowrap; }
+#stufenpreis .aktiv { background: var(--kraft-hell); color: #23180a; font-weight: 700; }
+
+#bild { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }
+#bild text { fill: #fff; font-size: 14px; font-weight: 600; } #bild .legende { font-size: 13px; font-weight: 400; }
+.raster { fill: none; stroke: var(--raster); } .schatten { fill: #0003; }
+.karton-vorn { fill: var(--kraft); } .karton-seite { fill: var(--kraft-dunkel); } .karton-oben { fill: var(--kraft-hell); } .band { fill: var(--band); } .band-vorn { fill: #dcc79f; }
+.sperrig .karton-vorn, .sperrig .karton-seite, .sperrig .karton-oben { stroke: #23180a; stroke-dasharray: 5 4; }
+.boden { fill: var(--kraft-dunkel); } .wand-hinten { fill: var(--kraft); opacity: .75; } .wand-links { fill: var(--kraft-hell); opacity: .6; }
+.glas { fill: #cf9f6333; stroke: #f2d3a4; stroke-width: 1.6; stroke-linejoin: round; }
+.platzhalter { opacity: .28; } .platzhalter text { display: none; }
+.ware-vorn { fill: #e8eeee; } .ware-seite { fill: #b9c8ca; } .ware-oben { fill: #fff; }
+
+/* Rechts: Versandwünsche, Antwort, Vergleich */
+main { max-width: 800px; padding: 22px clamp(16px, 4vw, 72px) 48px; }
+.wunsch { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 8px; margin-bottom: clamp(22px, 5vh, 52px); padding-bottom: 18px; border-bottom: 1px solid var(--linie); }
+.wunsch .f { flex: 1 1 150px; } .wunsch .f > span { color: var(--leise); }
+.wunsch .f > :last-child { width: 100%; min-height: 46px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--ton); color: var(--tinte); font-size: 16px; font-weight: 600; text-align: start; }
+.wunsch option, #sortierung option { background: var(--grund); color: var(--tinte); }
+#dienste { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 0 8px; }
+#dienste p { flex-basis: 100%; margin-top: 4px; color: var(--leise); font-size: 14px; }
+#dienste label { display: inline-flex; align-items: center; min-height: 44px; border-radius: 8px; } #dienste .marke { min-height: 36px; }
+#dienste label:not(:has(:checked)) .marke { background: none; color: var(--tinte); box-shadow: inset 0 0 0 1px var(--leise); font-weight: 500; text-decoration: line-through; }
+#dienste label:has(:focus-visible) { outline: 3px solid var(--fokus); }
+.mehr { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 8px; flex-basis: 100%; }
+.haken { display: flex; flex: 1 1 150px; align-items: center; gap: 8px; min-height: 46px; } .haken input, .nah input { width: 20px; height: 20px; margin: 0; accent-color: var(--fokus); }
+#mehrknopf, .link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--akzent); text-align: start; text-decoration: underline; text-underline-offset: 4px; }
+#mehrknopf { flex-basis: 100%; margin: -6px 0 -10px; font-size: 15px; }
+.wie { color: var(--leise); font-size: 17px; }
+.preis { margin: 2px 0 14px; font-size: clamp(60px, 8vw, 96px); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
+.preis.wort { font-size: clamp(34px, 5vw, 60px); line-height: 1.15; letter-spacing: -.02em; } [dir="rtl"] .preis.wort { letter-spacing: 0; }
+.womit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 20px; font-weight: 650; line-height: 1.3; }
+#leistung { margin-top: 6px; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; } #los:empty { display: none; }
+.k1, .k2 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 1px solid var(--akzent); border-radius: 8px; background: var(--akzent); color: var(--auf-akzent); font-weight: 600; text-decoration: none; }
+.k2 { background: none; color: var(--akzent); }
+.idee { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; margin-top: 12px; padding: 12px 14px 12px 16px; border-radius: 10px; background: var(--ton); }
+.idee:first-child { margin-top: 30px; }
+.idee button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--akzent); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.klappe { margin-top: 26px; } .klappe summary { width: fit-content; padding: 10px 0; color: var(--akzent); font-weight: 600; }
+.klappe ul, .klappe ol { padding-inline-start: 1.2em; } .klappe li { margin: 5px 0; }
+#leiter ol { padding: 0; list-style: none; }
+#leiter li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 12px 0; border-bottom: 1px solid var(--linie); }
+#leiter .stufe { color: var(--leise); } #leiter strong { font-size: 20px; } #leiter .womit, #leiter small { grid-column: 1 / -1; font-size: 16px; } #leiter small { color: var(--leise); font-size: 14px; }
+.vergleichskopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 44px; }
+h2 { font-size: 18px; }
+#sortierung { min-height: 44px; border: 0; background: none; color: var(--leise); font-size: 15px; text-align: end; }
+table { width: 100%; border-collapse: collapse; } caption { padding: 8px 0; text-align: start; }
+td { padding-block: 13px; padding-inline: 0 12px; border-bottom: 1px solid var(--linie); line-height: 1.35; vertical-align: middle; } td small { display: block; color: var(--leise); font-size: 14px; font-weight: 400; } td small:empty { display: none; } td small.warnung { color: var(--warnung); }
+td:first-child { width: 108px; }
+td.p { font-size: 20px; font-weight: 700; text-align: end; } td.p small { max-width: 130px; margin-inline-start: auto; }
+td.k { width: 44px; padding-inline-end: 0; } td.k button { width: 44px; height: 44px; border: 0; border-radius: 8px; background: none; color: var(--leise); font-size: 22px; line-height: 1; } td.k button:hover { background: var(--ton); }
+tr.nein td.p { color: var(--leise); font-weight: 450; } .trenn td { padding-top: 30px; color: var(--leise); font-size: 15px; }
+.det td:first-child, .trenn td:first-child { width: auto; } .det td { padding: 16px; background: var(--ton); } .detailraster { display: grid; gap: 14px; } .detailraster h3 { font-size: 15px; } .detailraster ul { padding-inline-start: 1.1em; } .detailraster li { margin: 3px 0; }
+footer { position: relative; padding: 16px clamp(16px, 2.6vw, 40px); border-top: 1px solid var(--linie); background: var(--ton); color: var(--leise); font-size: 13px; }
+footer h2 { font-size: 13px; } footer p { max-width: 110ch; } footer nav { display: flex; gap: 18px; } footer nav a { padding: 12px 0; } footer .link { min-height: 24px; font-size: 13px; }
+#leiste, #leiste:empty { display: none !important; }
+
+dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 16px; background: var(--grund); color: var(--tinte); } dialog::backdrop { background: #06191ccc; }
+.dlg { position: relative; display: grid; gap: 16px; padding: clamp(20px, 4vw, 34px); } .dlg h2 { padding-inline-end: 30px; font-size: 25px; line-height: 1.2; }
+.zu { position: absolute; top: 10px; inset-inline-end: 10px; width: 44px; height: 44px; border: 0; border-radius: 8px; background: none; font-size: 28px; line-height: 1; } .zu:hover { background: var(--ton); }
+.unten { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } dt, dd { margin: 0; padding-block: 9px; padding-inline: 0 14px; border-bottom: 1px solid var(--linie); } dt { color: var(--leise); } dd { font-weight: 650; }
+.dlg ol { padding-inline-start: 1.3em; } .dlg li { margin: 5px 0; } .dlg .klappe { margin: 0; }
+.eigene { display: grid; gap: 4px; font-size: 15px; } .eigene input, .drei input { width: 100%; min-height: 50px; padding: 0 12px; border: 1px solid var(--leise); border-radius: 8px; background: none; font-size: 18px; }
+#kartonliste { padding: 0; list-style: none; } #kartonliste .link { flex: none; } #kartonliste li { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.gross { display: grid; gap: 8px; } .gross button { display: grid; min-height: 56px; padding: 13px 16px; border: 1px solid var(--linie); border-radius: 10px; background: none; font-size: 17px; font-weight: 650; line-height: 1.3; text-align: start; } .gross button:hover { background: var(--ton); } .gross small { color: var(--leise); font-size: 15px; font-weight: 400; }
+.drei { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; } .drei label { display: grid; gap: 4px; font-size: 15px; } .drei input { font-size: 20px; font-weight: 650; }
+.nah { display: flex; flex-wrap: wrap; gap: 10px; } .nah p { flex-basis: 100%; margin-bottom: -8px; } .nah label { display: flex; align-items: center; gap: 8px; min-height: 44px; } .fehler { color: var(--warnung); }
+
+/* Datenschutz und Impressum */
+body.text { max-width: 44rem; margin: 0 auto; padding: 1.5rem 16px; } .text main { padding: 0; } .text h1 { margin: 1rem 0; font-size: 30px; } .text h2 { margin: 1.8rem 0 .4rem; } .text p { margin: .6rem 0; }
+
+@media (max-width: 860px) {
+  #formular { display: block; min-height: 0; }
+  .matte { position: static; height: auto; } .buehne { flex: none; height: 230px; }
+  #leiste:not([hidden], :empty) { display: flex !important; position: fixed; inset: auto 0 0; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 8px 16px max(8px, env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--linie); background: var(--grund); color: var(--tinte); text-align: start; } #leiste b { font-size: 24px; }
+}
+@media (max-width: 560px) {
+  .felder { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 8px; } .masse { grid-column: 1 / -1; }
+  #stufen { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .buehne .wahl label { padding: 0 9px; }
+  tr.a { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--linie); }
+  tr.a td { padding-block: 0; padding-inline: 0 8px; border: 0; } tr.a td:first-child { width: auto; } tr.a td:nth-child(2) { grid-area: 2 / 1 / 3 / 3; padding-top: 5px; } tr.a td.p { grid-area: 1 / 2; } tr.a td.k { grid-area: 1 / 3 / 3 / 4; padding: 0; }
+  .det td { display: block; } .idee { grid-template-columns: 1fr; } .idee button { justify-self: start; padding: 0; } .unten > * { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }

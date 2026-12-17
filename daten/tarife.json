@@ -1,0 +1,2383 @@
+{
+  "schema": 1,
+  "geprueftAm": "2026-12-17",
+  "einheiten": "Preise in Cent, Maße in mm, Gewicht in g, Haftung in Cent",
+  "anbieter": {
+    "dp": {"name": "Deutsche Post", "wertsachen": {"bis": 0, "text": "Wertsachen wie Schmuck oder Bargeld nur mit Einschreiben Wert in der Filiale."}},
+    "dhl": {"name": "DHL", "wertsachen": {"bis": 50000, "text": "Schmuck, Uhren, Bargeld, Edelmetall, Kunst und Sammlerstücke zusammen nur bis 500 €, auch mit Versicherung."}},
+    "hermes": {"name": "Hermes", "wertsachen": {"bis": 0, "text": "Nimmt kein Bargeld, Edelmetall, keine Edelsteine, Kunst und Antiquitäten an. Pakete höchstens bis 500 € Wert, Päckchen bis 50 €."}},
+    "gls": {"name": "GLS", "wertsachen": {"bis": 0, "text": "Nimmt echten Schmuck, Edelmetall, Kunst und Sammlerstücke nicht an, Uhren nur bis 500 €."}},
+    "dpd": {"name": "DPD", "wertsachen": {"bis": 52000, "text": "Schmuck, Uhren, Edelmetall, Kunst und Gutscheine nur bis 520 € je Paket, kein Bargeld."}},
+    "ups": {"name": "UPS", "wertsachen": {"bis": 0, "text": "Schmuck und Uhren nur bis umgerechnet 500 US-Dollar, Kunst und Edelsteine gar nicht."}},
+    "nordkurier": {"name": "Nordkurier", "region": "Regionaler Briefdienst im Nordosten, Zustellung bundesweit"},
+    "pin": {"name": "PIN AG", "region": "Einwurf in Berlin, Zustellung bundesweit"},
+    "arriva": {"name": "Arriva", "region": "Regionaler Briefdienst, Labels erst ab 7,50 € Bestellwert"}
+  },
+  "quellen": {
+    "dp2027": {"name": "Deutsche Post, Porto 2027", "url": "https://www.deutschepost.de/de/a/aenderungen2027.html", "lesung": "original"},
+    "dhlnat": {
+      "name": "DHL, Preise national",
+      "url": "https://www.dhl.de/de/privatkunden/pakete-versenden/deutschlandweit-versenden/preise-national.html",
+      "lesung": "original"
+    },
+    "dhlpk": {
+      "name": "DHL, Päckchen und Paket national",
+      "url": "https://www.dhl.de/de/privatkunden/pakete-versenden/deutschlandweit-versenden/paket-und-paeckchen.html",
+      "lesung": "original"
+    },
+    "dplp": {
+      "name": "Leistungen und Preise, Stand 01.07.2026 (PDF)",
+      "url": "https://www.dhl.de/dam/jcr:c0eb1285-9a22-40b2-8c51-3f70c1a897be/dp-leistungen-und-preise-092026.pdf",
+      "lesung": "original"
+    },
+    "dhl2027": {
+      "name": "DHL, Preise und Services ab 01.01.2027 (PDF)",
+      "url": "https://group.dhl.com/content/dam/deutschepostdhl/de/media-relations/press-releases/2026/pm-preisaenderung-paketpreise-20261113.pdf",
+      "lesung": "original"
+    },
+    "packstation": {
+      "name": "DHL, Empfang an der Packstation",
+      "url": "https://www.dhl.de/de/privatkunden/hilfe-kundenservice/packstation/empfangen.html",
+      "lesung": "abruf"
+    },
+    "hermes": {"name": "Hermes, Päckchen- und Paketpreise", "url": "https://www.myhermes.de/preise/paeckchen-paket/", "lesung": "original"},
+    "hermesg": {"name": "Hermes, Gepäck und Koffer", "url": "https://www.myhermes.de/preise/gepaeck-und-koffer/", "lesung": "original"},
+    "gls": {"name": "GLS, Preisübersicht", "url": "https://www.gls-pakete.de/privat-versenden/preisuebersicht", "lesung": "original"},
+    "dpd": {"name": "DPD, Preise", "url": "https://www.dpd.com/de/de/versenden/preise/", "lesung": "original"},
+    "ups": {
+      "name": "UPS, Onlinetarife bis 20.12.2026 (PDF)",
+      "url": "https://assets.ups.com/adobe/assets/urn:aaid:aem:4405717c-710a-4f0e-96ef-c258fb938395/original/as/glr-rates-de-de.pdf",
+      "lesung": "original"
+    },
+    "nordkurier": {"name": "Nordkurier Briefdienst, Briefe", "url": "https://www.nordkurier-briefdienst.de/privatkunden/briefe/", "lesung": "original"},
+    "pin": {"name": "PIN AG, Standardbriefe", "url": "https://pin-ag.de/versenden/standardbriefe", "lesung": "original"},
+    "arriva": {"name": "Arriva, Privatmarkt-Labels", "url": "https://www.arriva-service.de/privatkunden/labelbestellung/", "lesung": "original"}
+  },
+  "zielHinweise": {
+    "packstation": "Empfangen kann hier nur, wer bei DHL registriert ist. Nicht jede Packstation hat ein Fach für die größten Maße."
+  },
+  "werthinweis": {
+    "ueber": 50000,
+    "text": "Schmuck, Uhren, Bargeld, Edelmetalle, Gutscheine, Kunst und Sammlerstücke nimmt DHL nur bis 500 € an, auch mit Versicherung. Prüfe bei anderen Anbietern vor dem Versand die Bedingungen."
+  },
+  "schutz": {
+    "einwurf": {"name": "Einschreiben Einwurf", "haftung": 2000, "verfolgung": "voll", "preise": [{"cent": 235}], "beleg": ["DP-2026-EINSCHREIBEN-HAFTUNG"]},
+    "einschreiben": {"name": "Einschreiben", "haftung": 2500, "verfolgung": "voll", "preise": [{"cent": 265}], "beleg": ["DP-2026-EINSCHREIBEN-HAFTUNG"]},
+    "einschreiben-wert": {
+      "name": "Einschreiben Wert",
+      "haftung": 50000,
+      "verfolgung": "voll",
+      "wege": ["filiale"],
+      "preise": [{"cent": 445}],
+      "hinweis": "Bargeld nur bis 100 €.",
+      "beleg": ["DP-2026-EINSCHREIBEN-WERT"]
+    },
+    "tv-2500": {
+      "name": "Transportversicherung bis 2.500 €",
+      "haftung": 250000,
+      "zustellungen": ["haustuer"],
+      "preise": [{"bis": "2026-12-31", "cent": 699}, {"ab": "2027-01-01", "cent": 799}],
+      "hinweis": "In Filiale oder Paketshop abgeben oder abholen lassen. Bei Abgabe an der Packstation gilt sie nicht.",
+      "beleg": ["DHL-2026-TRANSPORTVERSICHERUNG"]
+    },
+    "tv-25000": {
+      "name": "Transportversicherung bis 25.000 €",
+      "haftung": 2500000,
+      "wege": ["online", "filiale"],
+      "zustellungen": ["haustuer"],
+      "preise": [{"bis": "2026-12-31", "cent": 1999}, {"ab": "2027-01-01", "cent": 2299}],
+      "hinweis": "Muss in der Filiale abgegeben werden, Abholung ist nicht möglich.",
+      "beleg": ["DHL-2026-TRANSPORTVERSICHERUNG"]
+    },
+    "express-tv": {
+      "name": "Transportversicherung für Express",
+      "haftung": 250000,
+      "promille": 5,
+      "mindestens": 500,
+      "wege": ["filiale"],
+      "preise": [{"cent": 500}],
+      "hinweis": "0,5 % des Warenwerts, mindestens 5,00 €. Nur bei Abgabe in der Filiale. Erlaubt ist Inhalt bis 25.000 €. Ob die Versicherung so weit reicht, nennt die Preisliste nicht, gerechnet wird vorsichtig bis 2.500 €.",
+      "beleg": ["DHL-2026-EXPRESS-VERSICHERUNG"]
+    }
+  },
+  "zusatz": {
+    "rueckschein": {"name": "Rückschein, nur zum Einschreiben", "preise": [{"cent": 220}], "beleg": ["DP-2026-RUECKSCHEIN"]},
+    "nachnahme": {
+      "name": "Nachnahme, nur online",
+      "zustellungen": ["haustuer"],
+      "preise": [{"cent": 899}],
+      "hinweis": "Das Porto bis 20 kg steigt zusätzlich um 19 % Umsatzsteuer.",
+      "beleg": ["DHL-2026-ZUSATZSERVICES"]
+    },
+    "alter": {"name": "Alterssichtprüfung, nur online", "zustellungen": ["haustuer"], "preise": [{"cent": 199}], "beleg": ["DHL-2026-ZUSATZSERVICES"]},
+    "liefertag": {"name": "Liefertag wählen, nur online", "preise": [{"cent": 99}], "beleg": ["DHL-2026-ZUSATZSERVICES"]},
+    "vor9": {"name": "Zustellung vor 9 Uhr", "preise": [{"cent": 4990}], "beleg": ["DHL-2026-EXPRESS-ZEIT"]},
+    "vor1030": {"name": "Zustellung vor 10:30 Uhr", "preise": [{"cent": 2190}], "beleg": ["DHL-2026-EXPRESS-ZEIT"]},
+    "vor12": {"name": "Zustellung vor 12 Uhr", "preise": [{"cent": 690}], "beleg": ["DHL-2026-EXPRESS-ZEIT"]},
+    "samstag": {"name": "Zustellung am Samstag, nur Filiale", "preise": [{"cent": 1190}], "beleg": ["DHL-2026-EXPRESS-SERVICES"]},
+    "eigen": {"name": "Eigenhändig, nur Filiale", "preise": [{"cent": 1490}], "beleg": ["DHL-2026-EXPRESS-SERVICES"]},
+    "dokhaft": {"name": "Dokumentenhaftung 500 €, nur Filiale", "preise": [{"cent": 200}], "beleg": ["DHL-2026-EXPRESS-SERVICES"]}
+  },
+  "formate": {
+    "dhl-rolle": {
+      "name": "Rolle",
+      "formen": ["rolle"],
+      "grenzen": {"min": [150, 50, 50], "max": [1200, 150, 150], "gewicht": 5000},
+      "aufpreis": 399,
+      "ust": true,
+      "hinweis": "Enthält 19 % Umsatzsteuer auf das Porto.",
+      "wege": ["online", "filiale"],
+      "beleg": ["DHL-2026-ROLLE", "DHL-2026-ROLLE-MASS", "DHL-2027-ZUSCHLAEGE"]
+    },
+    "dhl-rolle-2kg": {
+      "name": "Rolle",
+      "formen": ["rolle"],
+      "grenzen": {"min": [150, 50, 50], "max": [600, 150, 150], "gewicht": 2000},
+      "aufpreis": 399,
+      "ust": true,
+      "hinweis": "Enthält 19 % Umsatzsteuer auf das Porto. Ob DHL hier auch Rollen über 60 cm Länge annimmt, ist nicht belegt.",
+      "wege": ["online", "filiale"],
+      "beleg": ["DHL-2026-ROLLE", "DHL-2026-ROLLE-MASS", "DHL-2027-ZUSCHLAEGE"]
+    },
+    "dhl-rolle-paeckchen": {
+      "name": "Rolle",
+      "formen": ["rolle"],
+      "grenzen": {"min": [150, 50, 50], "max": [900, 150, 150], "gewicht": 2000},
+      "aufpreis": 399,
+      "ust": true,
+      "hinweis": "Enthält 19 % Umsatzsteuer auf das Porto.",
+      "wege": ["online", "filiale"],
+      "beleg": ["DHL-2026-ROLLE", "DHL-2026-ROLLE-MASS", "DHL-2027-ZUSCHLAEGE"]
+    },
+    "dhl-sperrgut": {
+      "name": "Sperrgut",
+      "formen": ["quader", "sperrig"],
+      "grenzen": {"min": [150, 110, 10], "max": [2000, 2000, 2000], "gurtmass": 3600},
+      "aufpreis": 2899,
+      "ust": true,
+      "hinweis": "Enthält 19 % Umsatzsteuer auf das Porto.",
+      "wege": ["online", "filiale"],
+      "beleg": ["DHL-2026-SPERRGUT", "DHL-2026-SPERRGUT-MASS", "DHL-2026-MINDESTMASS", "DHL-2027-ZUSCHLAEGE"]
+    },
+    "dhl-sperrgut-rolle": {
+      "name": "Sperrgut",
+      "formen": ["rolle"],
+      "grenzen": {"min": [150, 50, 50], "max": [2000, 600, 600], "laengePlusUmfang": 3600},
+      "aufpreis": 2899,
+      "ust": true,
+      "hinweis": "Enthält 19 % Umsatzsteuer auf das Porto.",
+      "wege": ["online", "filiale"],
+      "beleg": ["DHL-2026-SPERRGUT", "DHL-2026-SPERRGUT-ROLLE", "DHL-2026-ROLLE-MASS", "DHL-2027-ZUSCHLAEGE"]
+    },
+    "dhl-sperrgut-31": {
+      "name": "Sperrgut",
+      "formen": ["quader", "sperrig"],
+      "grenzen": {"min": [150, 110, 10], "max": [2000, 2000, 2000], "gurtmass": 3600},
+      "aufpreis": 2899,
+      "wege": ["online", "filiale"],
+      "beleg": ["DHL-2026-SPERRGUT", "DHL-2026-SPERRGUT-MASS", "DHL-2026-MINDESTMASS", "DHL-2027-ZUSCHLAEGE"]
+    },
+    "dhl-sperrgut-rolle-31": {
+      "name": "Sperrgut",
+      "formen": ["rolle"],
+      "grenzen": {"min": [150, 50, 50], "max": [2000, 600, 600], "laengePlusUmfang": 3600},
+      "aufpreis": 2899,
+      "wege": ["online", "filiale"],
+      "beleg": ["DHL-2026-SPERRGUT", "DHL-2026-SPERRGUT-ROLLE", "DHL-2026-ROLLE-MASS", "DHL-2027-ZUSCHLAEGE"]
+    },
+    "hermes-rolle": {"name": "Rolle", "formen": ["rolle"], "zusaetzlich": {"max": [1000, 200, 200]}, "aufpreis": 0, "beleg": ["HER-2026-SPERRGUT"]},
+    "hermes-sperrgut": {"name": "Sperrgut", "formen": ["rolle", "sperrig"], "aufpreis": 1995, "beleg": ["HER-2026-SPERRGUT"]}
+  },
+  "tarife": [
+    {
+      "id": "dp-standardbrief",
+      "anbieter": "dp",
+      "name": "Standardbrief",
+      "verfolgung": "keine",
+      "schutz": ["einwurf", "einschreiben", "einschreiben-wert"],
+      "zusatz": ["rueckschein"],
+      "haftung": 0,
+      "laufzeit": "meist übernächster Werktag",
+      "link": "https://shop.deutschepost.de/internetmarke",
+      "hinweise": ["Online als Internetmarke gekauft mit Basis-Sendungsverfolgung."],
+      "quellen": ["dp2027", "dhlnat"],
+      "beleg": ["DP-2026-STANDARDBRIEF"],
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "grenzen": {"min": [140, 90, 0], "max": [235, 125, 5], "verhaeltnis": 1.4, "gewicht": 20},
+          "preise": {"briefkasten": {"online": 95, "filiale": 95}}
+        },
+        {
+          "ab": "2027-01-01",
+          "vorbehalt": true,
+          "grenzen": {"min": [140, 90, 0], "max": [235, 125, 5], "verhaeltnis": 1.4, "gewicht": 20},
+          "preise": {"briefkasten": {"online": 115, "filiale": 115}}
+        }
+      ]
+    },
+    {
+      "id": "dp-kompaktbrief",
+      "anbieter": "dp",
+      "name": "Kompaktbrief",
+      "verfolgung": "keine",
+      "schutz": ["einwurf", "einschreiben", "einschreiben-wert"],
+      "zusatz": ["rueckschein"],
+      "haftung": 0,
+      "laufzeit": "meist übernächster Werktag",
+      "link": "https://shop.deutschepost.de/internetmarke",
+      "hinweise": ["Online als Internetmarke gekauft mit Basis-Sendungsverfolgung."],
+      "quellen": ["dp2027", "dhlnat"],
+      "beleg": ["DP-2026-KOMPAKTBRIEF"],
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "grenzen": {"min": [100, 70, 0], "max": [235, 125, 10], "verhaeltnis": 1.4, "gewicht": 50},
+          "preise": {"briefkasten": {"online": 110, "filiale": 110}}
+        },
+        {
+          "ab": "2027-01-01",
+          "vorbehalt": true,
+          "grenzen": {"min": [100, 70, 0], "max": [235, 125, 10], "verhaeltnis": 1.4, "gewicht": 50},
+          "preise": {"briefkasten": {"online": 125, "filiale": 125}}
+        }
+      ]
+    },
+    {
+      "id": "dp-grossbrief",
+      "anbieter": "dp",
+      "name": "Großbrief",
+      "verfolgung": "basis",
+      "schutz": ["einwurf", "einschreiben", "einschreiben-wert"],
+      "zusatz": ["rueckschein"],
+      "haftung": 0,
+      "laufzeit": "meist übernächster Werktag",
+      "link": "https://shop.deutschepost.de/shop/deeplink/internetmarke?quantity=1&pplId=21",
+      "quellen": ["dp2027", "dhlnat"],
+      "beleg": ["DP-2026-GROSSBRIEF"],
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "grenzen": {"min": [100, 70, 0], "max": [353, 250, 20], "gewicht": 500},
+          "preise": {"briefkasten": {"online": 180, "filiale": 180}}
+        },
+        {
+          "ab": "2027-01-01",
+          "vorbehalt": true,
+          "grenzen": {"min": [100, 70, 0], "max": [353, 250, 30], "gewicht": 1000},
+          "preise": {"briefkasten": {"online": 235, "filiale": 235}}
+        }
+      ]
+    },
+    {
+      "id": "dp-maxibrief",
+      "anbieter": "dp",
+      "name": "Maxibrief",
+      "verfolgung": "basis",
+      "schutz": ["einwurf", "einschreiben", "einschreiben-wert"],
+      "zusatz": ["rueckschein"],
+      "haftung": 0,
+      "laufzeit": "meist übernächster Werktag",
+      "link": "https://shop.deutschepost.de/shop/deeplink/internetmarke?quantity=1&pplId=31",
+      "quellen": ["dp2027", "dhlnat"],
+      "beleg": ["DP-2026-MAXIBRIEF"],
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "grenzen": {"min": [100, 70, 0], "max": [353, 250, 50], "gewicht": 1000},
+          "preise": {"briefkasten": {"online": 290, "filiale": 290}}
+        },
+        {
+          "ab": "2027-01-01",
+          "vorbehalt": true,
+          "grenzen": {"min": [100, 70, 0], "max": [381, 305, 30], "gewicht": 2000},
+          "preise": {"briefkasten": {"online": 500, "filiale": 500}}
+        }
+      ]
+    },
+    {
+      "id": "dp-maxibrief-plus-a",
+      "anbieter": "dp",
+      "name": "Maxibrief mit Zusatzentgelt",
+      "verfolgung": "basis",
+      "schutz": ["einwurf", "einschreiben", "einschreiben-wert"],
+      "zusatz": ["rueckschein"],
+      "haftung": 0,
+      "laufzeit": "meist übernächster Werktag",
+      "quellen": ["dp2027"],
+      "beleg": ["DP-2026-MAXIBRIEF", "DP-2026-MAXIBRIEF-ZUSATZ"],
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "danach": "entfaellt",
+          "grenzen": {"min": [100, 70, 0], "max": [600, 300, 150], "gewicht": 2000},
+          "preise": {"briefkasten": {"online": 510, "filiale": 510}}
+        }
+      ]
+    },
+    {
+      "id": "dp-maxibrief-plus-b",
+      "anbieter": "dp",
+      "name": "Maxibrief mit Zusatzentgelt (Seitensumme)",
+      "verfolgung": "basis",
+      "schutz": ["einwurf", "einschreiben", "einschreiben-wert"],
+      "zusatz": ["rueckschein"],
+      "haftung": 0,
+      "laufzeit": "meist übernächster Werktag",
+      "quellen": ["dp2027"],
+      "beleg": ["DP-2026-MAXIBRIEF", "DP-2026-MAXIBRIEF-ZUSATZ"],
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "danach": "entfaellt",
+          "grenzen": {"min": [100, 70, 0], "max": [600, 600, 600], "seitensumme": 900, "gewicht": 2000},
+          "preise": {"briefkasten": {"online": 510, "filiale": 510}}
+        }
+      ]
+    },
+    {
+      "id": "dp-warensendung-1",
+      "anbieter": "dp",
+      "name": "Warensendung bis 1 kg",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "inhalt": ["ware"],
+      "laufzeit": "etwa 4 Werktage",
+      "hinweise": ["Nur Waren und Bücher, keine Dokumente oder persönlichen Mitteilungen.", "Über der Anschrift mit WARENSENDUNG beschriften."],
+      "link": "https://shop.deutschepost.de/shop/deeplink/internetmarke?quantity=1&pplId=290",
+      "quellen": ["dp2027", "dhlnat"],
+      "beleg": ["DP-2026-WARENSENDUNG"],
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "grenzen": {"min": [100, 70, 0], "max": [353, 250, 50], "gewicht": 1000},
+          "preise": {"briefkasten": {"online": 270, "filiale": 270}}
+        },
+        {
+          "ab": "2027-01-01",
+          "vorbehalt": true,
+          "grenzen": {"min": [100, 70, 0], "max": [353, 250, 50], "gewicht": 1000},
+          "preise": {"briefkasten": {"online": 310, "filiale": 310}}
+        }
+      ]
+    },
+    {
+      "id": "dp-warensendung-2",
+      "anbieter": "dp",
+      "name": "Warensendung bis 2 kg",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "inhalt": ["ware"],
+      "laufzeit": "etwa 4 Werktage",
+      "hinweise": ["Nur Waren und Bücher, keine Dokumente oder persönlichen Mitteilungen.", "Über der Anschrift mit WARENSENDUNG beschriften."],
+      "quellen": ["dp2027", "dhlnat"],
+      "beleg": ["DP-2026-WARENSENDUNG-2KG", "DP-2026-WARENSENDUNG"],
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "grenzen": {"min": [100, 70, 0], "max": [353, 250, 50], "gewicht": 2000},
+          "preise": {"briefkasten": {"online": 355, "filiale": 355}}
+        },
+        {
+          "ab": "2027-01-01",
+          "vorbehalt": true,
+          "grenzen": {"min": [100, 70, 0], "max": [353, 250, 50], "gewicht": 2000},
+          "preise": {"briefkasten": {"online": 400, "filiale": 400}}
+        }
+      ]
+    },
+    {
+      "id": "dhl-paeckchen-s",
+      "anbieter": "dhl",
+      "name": "Päckchen S",
+      "laufzeit": "1 bis 2 Werktage",
+      "link": "https://www.dhl.de/int-versenden/gw/rest/init?domain=de&force=true&shoppingcart.items.0.product.id=PAECKS&shoppingcart.items.0.type=ShipmentItem",
+      "quellen": ["dp2027", "dhlnat"],
+      "beleg": ["DHL-2026-PAECKCHEN-S", "DHL-2026-PAECKCHEN-LEISTUNG", "DHL-2026-MINDESTMASS"],
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "verfolgung": "keine",
+          "haftung": 0,
+          "grenzen": {"min": [150, 110, 10], "max": [350, 250, 100], "gewicht": 2000},
+          "preise": {"haustuer": {"online": 419, "filiale": 419}}
+        },
+        {
+          "ab": "2027-01-01",
+          "vorbehalt": true,
+          "verfolgung": "voll",
+          "haftung": 2000,
+          "grenzen": {"min": [150, 110, 10], "max": [350, 250, 50], "gewicht": 1000},
+          "preise": {"haustuer": {"online": 449, "filiale": 519}, "packstation": {"online": 429}}
+        }
+      ]
+    },
+    {
+      "id": "dhl-paeckchen-m",
+      "anbieter": "dhl",
+      "name": "Päckchen M",
+      "formate": ["dhl-rolle-paeckchen"],
+      "laufzeit": "1 bis 2 Werktage",
+      "link": "https://www.dhl.de/int-versenden/gw/rest/init?domain=de&force=true&shoppingcart.items.0.product.id=PAECK&shoppingcart.items.0.type=ShipmentItem",
+      "quellen": ["dp2027", "dhlnat", "dplp"],
+      "beleg": ["DHL-2026-PAECKCHEN-M", "DHL-2026-PAECKCHEN-LEISTUNG", "DHL-2026-MINDESTMASS"],
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "verfolgung": "keine",
+          "haftung": 0,
+          "grenzen": {"min": [150, 110, 10], "max": [600, 300, 150], "gewicht": 2000},
+          "preise": {"haustuer": {"online": 519, "filiale": 519}}
+        },
+        {
+          "ab": "2027-01-01",
+          "vorbehalt": true,
+          "verfolgung": "voll",
+          "haftung": 2000,
+          "grenzen": {"min": [150, 110, 10], "max": [600, 300, 150], "gewicht": 1000},
+          "preise": {"haustuer": {"online": 519, "filiale": 579}, "packstation": {"online": 499}}
+        }
+      ]
+    },
+    {
+      "id": "dhl-paket-2",
+      "anbieter": "dhl",
+      "name": "Paket bis 2 kg",
+      "formate": ["dhl-rolle-2kg", "dhl-sperrgut", "dhl-sperrgut-rolle"],
+      "link": "https://www.dhl.de/int-versenden/gw/rest/init?domain=de&force=true&shoppingcart.items.0.product.id=PAK02&shoppingcart.items.0.type=ShipmentItem",
+      "hinweise": ["Ab vier online frankierten Paketen je Warenkorb ist die Abholung kostenlos.", "Bargeld, Schmuck, Uhren, Edelmetalle, Gutscheine, Kunst und Sammlerstücke sind nur bis zusammen 500 € erlaubt, auch mit Versicherung. Über 25.000 € nimmt DHL nichts an."],
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "laufzeit": "1 bis 2 Werktage",
+      "schutz": ["tv-2500", "tv-25000"],
+      "zusatz": ["liefertag", "alter", "nachnahme"],
+      "quellen": ["dp2027", "dhlnat", "dhl2027"],
+      "beleg": ["DHL-2026-PAKET-2KG", "DHL-2026-ABHOLUNG", "DHL-2026-HAFTUNG", "DHL-2026-MINDESTMASS"],
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "grenzen": {"min": [150, 110, 10], "max": [600, 300, 150], "gewicht": 2000},
+          "preise": {"haustuer": {"online": 619, "abholung": 919}}
+        },
+        {
+          "ab": "2027-01-01",
+          "vorbehalt": true,
+          "grenzen": {"min": [150, 110, 10], "max": [600, 300, 150], "gewicht": 2000},
+          "preise": {"haustuer": {"online": 619, "filiale": 679, "abholung": 919}, "packstation": {"online": 599}}
+        }
+      ]
+    },
+    {
+      "id": "dhl-paket-5",
+      "anbieter": "dhl",
+      "name": "Paket bis 5 kg",
+      "formate": ["dhl-rolle", "dhl-sperrgut", "dhl-sperrgut-rolle"],
+      "link": "https://www.dhl.de/int-versenden/gw/rest/init?domain=de&force=true&shoppingcart.items.0.product.id=PAK05&shoppingcart.items.0.type=ShipmentItem",
+      "hinweise": ["Ab vier online frankierten Paketen je Warenkorb ist die Abholung kostenlos.", "Bargeld, Schmuck, Uhren, Edelmetalle, Gutscheine, Kunst und Sammlerstücke sind nur bis zusammen 500 € erlaubt, auch mit Versicherung. Über 25.000 € nimmt DHL nichts an."],
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "laufzeit": "1 bis 2 Werktage",
+      "schutz": ["tv-2500", "tv-25000"],
+      "zusatz": ["liefertag", "alter", "nachnahme"],
+      "quellen": ["dp2027", "dhlnat", "dplp", "dhl2027", "packstation"],
+      "beleg": ["DHL-2026-PAKET-5KG", "DHL-2026-ABHOLUNG", "DHL-2026-HAFTUNG", "DHL-2026-MINDESTMASS", "DHL-2026-GURTMASS-31KG", "DHL-2026-PACKSTATION-MASS"],
+      "zielGrenzen": {"packstation": {"max": [750, 600, 400]}},
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "grenzen": {"min": [150, 110, 10], "max": [1200, 600, 600], "gurtmass": 3000, "gewicht": 5000},
+          "preise": {"haustuer": {"online": 769, "filiale": 769, "abholung": 1069}}
+        },
+        {
+          "ab": "2027-01-01",
+          "vorbehalt": true,
+          "grenzen": {"min": [150, 110, 10], "max": [1200, 600, 600], "gurtmass": 3000, "gewicht": 5000},
+          "preise": {"haustuer": {"online": 769, "filiale": 829, "abholung": 1069}, "packstation": {"online": 749}}
+        }
+      ]
+    },
+    {
+      "id": "dhl-paket-10",
+      "anbieter": "dhl",
+      "name": "Paket bis 10 kg",
+      "formate": ["dhl-sperrgut", "dhl-sperrgut-rolle"],
+      "link": "https://www.dhl.de/int-versenden/gw/rest/init?domain=de&force=true&shoppingcart.items.0.product.id=PAK10&shoppingcart.items.0.type=ShipmentItem",
+      "hinweise": ["Ab vier online frankierten Paketen je Warenkorb ist die Abholung kostenlos.", "Bargeld, Schmuck, Uhren, Edelmetalle, Gutscheine, Kunst und Sammlerstücke sind nur bis zusammen 500 € erlaubt, auch mit Versicherung. Über 25.000 € nimmt DHL nichts an."],
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "laufzeit": "1 bis 2 Werktage",
+      "schutz": ["tv-2500", "tv-25000"],
+      "zusatz": ["liefertag", "alter", "nachnahme"],
+      "quellen": ["dp2027", "dhlnat", "dplp", "dhl2027", "packstation"],
+      "beleg": ["DHL-2026-PAKET-10KG", "DHL-2026-ABHOLUNG", "DHL-2026-HAFTUNG", "DHL-2026-MINDESTMASS", "DHL-2026-GURTMASS-31KG", "DHL-2026-PACKSTATION-MASS"],
+      "zielGrenzen": {"packstation": {"max": [750, 600, 400]}},
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "grenzen": {"min": [150, 110, 10], "max": [1200, 600, 600], "gurtmass": 3000, "gewicht": 10000},
+          "preise": {"haustuer": {"online": 1049, "filiale": 1049, "abholung": 1349}}
+        },
+        {
+          "ab": "2027-01-01",
+          "vorbehalt": true,
+          "grenzen": {"min": [150, 110, 10], "max": [1200, 600, 600], "gurtmass": 3000, "gewicht": 10000},
+          "preise": {"haustuer": {"online": 1149, "filiale": 1249, "abholung": 1449}, "packstation": {"online": 1129}}
+        }
+      ]
+    },
+    {
+      "id": "dhl-paket-20",
+      "anbieter": "dhl",
+      "name": "Paket bis 20 kg",
+      "formate": ["dhl-sperrgut", "dhl-sperrgut-rolle"],
+      "link": "https://www.dhl.de/int-versenden/gw/rest/init?domain=de&force=true&shoppingcart.items.0.product.id=PAK20&shoppingcart.items.0.type=ShipmentItem",
+      "hinweise": ["Ab vier online frankierten Paketen je Warenkorb ist die Abholung kostenlos.", "Bargeld, Schmuck, Uhren, Edelmetalle, Gutscheine, Kunst und Sammlerstücke sind nur bis zusammen 500 € erlaubt, auch mit Versicherung. Über 25.000 € nimmt DHL nichts an."],
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "laufzeit": "1 bis 2 Werktage",
+      "schutz": ["tv-2500", "tv-25000"],
+      "zusatz": ["liefertag", "alter", "nachnahme"],
+      "quellen": ["dp2027", "dhlnat", "dplp", "dhl2027"],
+      "beleg": ["DHL-2026-PAKET-20KG", "DHL-2026-ABHOLUNG", "DHL-2026-HAFTUNG", "DHL-2026-MINDESTMASS", "DHL-2026-GURTMASS-31KG"],
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "grenzen": {"min": [150, 110, 10], "max": [1200, 600, 600], "gurtmass": 3000, "gewicht": 20000},
+          "preise": {"haustuer": {"online": 1899, "filiale": 1899, "abholung": 2199}}
+        },
+        {
+          "ab": "2027-01-01",
+          "vorbehalt": true,
+          "grenzen": {"min": [150, 110, 10], "max": [1200, 600, 600], "gurtmass": 3000, "gewicht": 20000},
+          "preise": {"haustuer": {"online": 1999, "filiale": 2099, "abholung": 2299}}
+        }
+      ]
+    },
+    {
+      "id": "dhl-paket-31",
+      "anbieter": "dhl",
+      "name": "Paket bis 31,5 kg",
+      "formate": ["dhl-sperrgut-31", "dhl-sperrgut-rolle-31"],
+      "link": "https://www.dhl.de/int-versenden/gw/rest/init?domain=de&force=true&shoppingcart.items.0.product.id=PAK31&shoppingcart.items.0.type=ShipmentItem",
+      "hinweise": ["Ab vier online frankierten Paketen je Warenkorb ist die Abholung kostenlos.", "Bargeld, Schmuck, Uhren, Edelmetalle, Gutscheine, Kunst und Sammlerstücke sind nur bis zusammen 500 € erlaubt, auch mit Versicherung. Über 25.000 € nimmt DHL nichts an."],
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "laufzeit": "1 bis 2 Werktage",
+      "schutz": ["tv-2500", "tv-25000"],
+      "zusatz": ["liefertag", "alter", "nachnahme"],
+      "quellen": ["dp2027", "dhlnat", "dplp", "dhl2027"],
+      "beleg": ["DHL-2026-PAKET-31KG", "DHL-2026-ABHOLUNG", "DHL-2026-HAFTUNG", "DHL-2026-MINDESTMASS", "DHL-2026-GURTMASS-31KG"],
+      "fassungen": [
+        {
+          "bis": "2026-12-31",
+          "grenzen": {"min": [150, 110, 10], "max": [1200, 600, 600], "gurtmass": 3600, "gewicht": 31500},
+          "preise": {"haustuer": {"online": 2399, "filiale": 2399, "abholung": 2699}}
+        },
+        {
+          "ab": "2027-01-01",
+          "vorbehalt": true,
+          "grenzen": {"min": [150, 110, 10], "max": [1200, 600, 600], "gurtmass": 3600, "gewicht": 31500},
+          "preise": {"haustuer": {"online": 2499, "filiale": 2599, "abholung": 2799}}
+        }
+      ]
+    },
+    {
+      "id": "dhl-express-0-5",
+      "anbieter": "dhl",
+      "name": "Express bis 0,5 kg",
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "tempo": 1,
+      "laufzeit": "nächster Tag, Montag bis Freitag",
+      "schutz": ["express-tv"],
+      "zusatz": ["vor12", "vor1030", "vor9", "samstag", "eigen", "dokhaft"],
+      "hinweise": ["Annahme nur in teilnehmenden Filialen, nicht an Packstation oder Paketshop.", "Bargeld, Schmuck, Uhren, Edelmetalle, Gutscheine, Kunst und Sammlerstücke sind nur bis zusammen 500 € erlaubt, auch mit Versicherung. Über 25.000 € nimmt DHL nichts an."],
+      "link": "https://www.dhl.de/int-versenden/gw/rest/init?domain=de&force=true&shoppingcart.items.0.product.id=EXPRESSPAECK50&shoppingcart.items.0.type=ShipmentItem&shoppingcart.items.0.product.group=EXPRESS",
+      "quellen": ["dhlnat", "dplp"],
+      "beleg": ["DHL-2026-EXPRESS-PREISE", "DHL-2026-EXPRESS-SERVICES", "DHL-2026-EXPRESS-MASSE", "DHL-2026-EXPRESS-HAFTUNG"],
+      "fassungen": [{"grenzen": {"max": [350, 250, 30], "gewicht": 500}, "preise": {"haustuer": {"online": 1300, "filiale": 1550, "abholung": 2100}}}]
+    },
+    {
+      "id": "dhl-express-2",
+      "anbieter": "dhl",
+      "name": "Express bis 2 kg",
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "tempo": 1,
+      "laufzeit": "nächster Tag, Montag bis Freitag",
+      "schutz": ["express-tv"],
+      "zusatz": ["vor12", "vor1030", "vor9", "samstag", "eigen", "dokhaft"],
+      "hinweise": ["Annahme nur in teilnehmenden Filialen, nicht an Packstation oder Paketshop.", "Bargeld, Schmuck, Uhren, Edelmetalle, Gutscheine, Kunst und Sammlerstücke sind nur bis zusammen 500 € erlaubt, auch mit Versicherung. Über 25.000 € nimmt DHL nichts an."],
+      "link": "https://www.dhl.de/int-versenden/gw/rest/init?domain=de&force=true&shoppingcart.items.0.product.id=EXPRESSPAECK&shoppingcart.items.0.type=ShipmentItem&shoppingcart.items.0.product.group=EXPRESS",
+      "quellen": ["dhlnat", "dplp"],
+      "beleg": ["DHL-2026-EXPRESS-PREISE", "DHL-2026-EXPRESS-SERVICES", "DHL-2026-EXPRESS-MASSE", "DHL-2026-EXPRESS-HAFTUNG"],
+      "fassungen": [{"grenzen": {"max": [350, 250, 100], "gewicht": 2000}, "preise": {"haustuer": {"online": 1700, "filiale": 1950, "abholung": 2500}}}]
+    },
+    {
+      "id": "dhl-express-5",
+      "anbieter": "dhl",
+      "name": "Express bis 5 kg",
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "tempo": 1,
+      "laufzeit": "nächster Tag, Montag bis Freitag",
+      "schutz": ["express-tv"],
+      "zusatz": ["vor12", "vor1030", "vor9", "samstag", "eigen", "dokhaft"],
+      "hinweise": ["Annahme nur in teilnehmenden Filialen, nicht an Packstation oder Paketshop.", "Bargeld, Schmuck, Uhren, Edelmetalle, Gutscheine, Kunst und Sammlerstücke sind nur bis zusammen 500 € erlaubt, auch mit Versicherung. Über 25.000 € nimmt DHL nichts an."],
+      "link": "https://www.dhl.de/int-versenden/gw/rest/init?domain=de&force=true&shoppingcart.items.0.product.id=EXPRESSPAK05&shoppingcart.items.0.type=ShipmentItem&shoppingcart.items.0.product.group=EXPRESS",
+      "quellen": ["dhlnat", "dplp"],
+      "beleg": ["DHL-2026-EXPRESS-PREISE", "DHL-2026-EXPRESS-SERVICES", "DHL-2026-EXPRESS-MASSE", "DHL-2026-EXPRESS-HAFTUNG"],
+      "fassungen": [{"grenzen": {"max": [600, 300, 150], "gewicht": 5000}, "preise": {"haustuer": {"online": 1800, "filiale": 1950, "abholung": 2600}}}]
+    },
+    {
+      "id": "dhl-express-10",
+      "anbieter": "dhl",
+      "name": "Express bis 10 kg",
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "tempo": 1,
+      "laufzeit": "nächster Tag, Montag bis Freitag",
+      "schutz": ["express-tv"],
+      "zusatz": ["vor12", "vor1030", "vor9", "samstag", "eigen", "dokhaft"],
+      "hinweise": ["Annahme nur in teilnehmenden Filialen, nicht an Packstation oder Paketshop.", "Bargeld, Schmuck, Uhren, Edelmetalle, Gutscheine, Kunst und Sammlerstücke sind nur bis zusammen 500 € erlaubt, auch mit Versicherung. Über 25.000 € nimmt DHL nichts an."],
+      "link": "https://www.dhl.de/int-versenden/gw/rest/init?domain=de&force=true&shoppingcart.items.0.product.id=EXPRESSPAK10&shoppingcart.items.0.type=ShipmentItem&shoppingcart.items.0.product.group=EXPRESS",
+      "quellen": ["dhlnat", "dplp"],
+      "beleg": ["DHL-2026-EXPRESS-PREISE", "DHL-2026-EXPRESS-SERVICES", "DHL-2026-EXPRESS-MASSE", "DHL-2026-EXPRESS-HAFTUNG"],
+      "fassungen": [{"grenzen": {"max": [1200, 600, 600], "gewicht": 10000}, "preise": {"haustuer": {"online": 3000, "filiale": 3250, "abholung": 3800}}}]
+    },
+    {
+      "id": "dhl-express-20",
+      "anbieter": "dhl",
+      "name": "Express bis 20 kg",
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "tempo": 1,
+      "laufzeit": "nächster Tag, Montag bis Freitag",
+      "schutz": ["express-tv"],
+      "zusatz": ["vor12", "vor1030", "vor9", "samstag", "eigen", "dokhaft"],
+      "hinweise": ["Annahme nur in teilnehmenden Filialen, nicht an Packstation oder Paketshop.", "Bargeld, Schmuck, Uhren, Edelmetalle, Gutscheine, Kunst und Sammlerstücke sind nur bis zusammen 500 € erlaubt, auch mit Versicherung. Über 25.000 € nimmt DHL nichts an."],
+      "link": "https://www.dhl.de/int-versenden/gw/rest/init?domain=de&force=true&shoppingcart.items.0.product.id=EXPRESSPAK20&shoppingcart.items.0.type=ShipmentItem&shoppingcart.items.0.product.group=EXPRESS",
+      "quellen": ["dhlnat", "dplp"],
+      "beleg": ["DHL-2026-EXPRESS-PREISE", "DHL-2026-EXPRESS-SERVICES", "DHL-2026-EXPRESS-MASSE", "DHL-2026-EXPRESS-HAFTUNG"],
+      "fassungen": [{"grenzen": {"max": [1200, 600, 600], "gewicht": 20000}, "preise": {"haustuer": {"online": 3600, "filiale": 3850, "abholung": 4400}}}]
+    },
+    {
+      "id": "dhl-express-31-5",
+      "anbieter": "dhl",
+      "name": "Express bis 31,5 kg",
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "tempo": 1,
+      "laufzeit": "nächster Tag, Montag bis Freitag",
+      "schutz": ["express-tv"],
+      "zusatz": ["vor12", "vor1030", "vor9", "samstag", "eigen", "dokhaft"],
+      "hinweise": ["Annahme nur in teilnehmenden Filialen, nicht an Packstation oder Paketshop.", "Bargeld, Schmuck, Uhren, Edelmetalle, Gutscheine, Kunst und Sammlerstücke sind nur bis zusammen 500 € erlaubt, auch mit Versicherung. Über 25.000 € nimmt DHL nichts an."],
+      "link": "https://www.dhl.de/int-versenden/gw/rest/init?domain=de&force=true&shoppingcart.items.0.product.id=EXPRESSPAK31&shoppingcart.items.0.type=ShipmentItem&shoppingcart.items.0.product.group=EXPRESS",
+      "quellen": ["dhlnat", "dplp"],
+      "beleg": ["DHL-2026-EXPRESS-PREISE", "DHL-2026-EXPRESS-SERVICES", "DHL-2026-EXPRESS-MASSE", "DHL-2026-EXPRESS-HAFTUNG"],
+      "fassungen": [{"grenzen": {"max": [1200, 600, 600], "gewicht": 31500}, "preise": {"haustuer": {"online": 5400, "filiale": 5650, "abholung": 6200}}}]
+    },
+    {
+      "id": "hermes-paeckchen",
+      "anbieter": "hermes",
+      "name": "Päckchen",
+      "verfolgung": "voll",
+      "haftung": 5000,
+      "formate": ["hermes-rolle", "hermes-sperrgut"],
+      "hinweise": ["Für Pakete erhebt Hermes nach eigenen Angaben keinen Inselzuschlag."],
+      "link": "https://www.myhermes.de/versenden/paketschein-erstellen/?country=DE&parcelclass=HP",
+      "links": {"paketshop": "https://www.myhermes.de/versenden/paketschein-erstellen/?country=DE&parcelclass=HP&delivery=PKSZU"},
+      "quellen": ["hermes"],
+      "beleg": ["HER-2026-PAECKCHEN"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 370, "gewicht": 25000},
+          "preise": {"paketshop": {"online": 399}, "haustuer": {"online": 519, "filiale": 525}}
+        }
+      ]
+    },
+    {
+      "id": "hermes-s",
+      "anbieter": "hermes",
+      "name": "S-Paket",
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "formate": ["hermes-rolle", "hermes-sperrgut"],
+      "hinweise": ["Für Pakete erhebt Hermes nach eigenen Angaben keinen Inselzuschlag."],
+      "link": "https://www.myhermes.de/versenden/paketschein-erstellen/?country=DE&parcelclass=S",
+      "links": {"paketshop": "https://www.myhermes.de/versenden/paketschein-erstellen/?country=DE&parcelclass=S&delivery=PKSZU"},
+      "wegGrenzen": {"abholung": {"gewicht": 31500}},
+      "quellen": ["hermes"],
+      "beleg": ["HER-2026-S"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 500, "gewicht": 25000},
+          "preise": {"paketshop": {"online": 489}, "haustuer": {"online": 579, "filiale": 679, "abholung": 1079}}
+        }
+      ]
+    },
+    {
+      "id": "hermes-m",
+      "anbieter": "hermes",
+      "name": "M-Paket",
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "formate": ["hermes-rolle", "hermes-sperrgut"],
+      "hinweise": ["Für Pakete erhebt Hermes nach eigenen Angaben keinen Inselzuschlag."],
+      "link": "https://www.myhermes.de/versenden/paketschein-erstellen/?country=DE&parcelclass=M",
+      "links": {"paketshop": "https://www.myhermes.de/versenden/paketschein-erstellen/?country=DE&parcelclass=M&delivery=PKSZU"},
+      "wegGrenzen": {"abholung": {"gewicht": 31500}},
+      "quellen": ["hermes"],
+      "beleg": ["HER-2026-M"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 800, "gewicht": 25000},
+          "preise": {"paketshop": {"online": 590}, "haustuer": {"online": 699, "filiale": 795, "abholung": 1199}}
+        }
+      ]
+    },
+    {
+      "id": "hermes-l",
+      "anbieter": "hermes",
+      "name": "L-Paket",
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "formate": ["hermes-rolle", "hermes-sperrgut"],
+      "hinweise": ["Für Pakete erhebt Hermes nach eigenen Angaben keinen Inselzuschlag."],
+      "link": "https://www.myhermes.de/versenden/paketschein-erstellen/?country=DE&parcelclass=L",
+      "links": {"paketshop": "https://www.myhermes.de/versenden/paketschein-erstellen/?country=DE&parcelclass=L&delivery=PKSZU"},
+      "wegGrenzen": {"abholung": {"gewicht": 31500}},
+      "quellen": ["hermes"],
+      "beleg": ["HER-2026-L"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 1200, "gewicht": 25000},
+          "preise": {"paketshop": {"online": 990}, "haustuer": {"online": 1099, "filiale": 1195, "abholung": 1599}}
+        }
+      ]
+    },
+    {
+      "id": "hermes-xl",
+      "anbieter": "hermes",
+      "name": "XL-Paket",
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "formen": ["quader", "rolle", "sperrig"],
+      "link": "https://www.myhermes.de/versenden/paketschein-erstellen/?country=DE&parcelclass=XL",
+      "quellen": ["hermes"],
+      "beleg": ["HER-2026-XL"],
+      "fassungen": [{"grenzen": {"laengstePlusKuerzeste": 1500, "liter": 450, "gewicht": 31500}, "preise": {"haustuer": {"abholung": 2899}}}]
+    },
+    {
+      "id": "hermes-xxl",
+      "anbieter": "hermes",
+      "name": "XXL-Paket",
+      "verfolgung": "voll",
+      "haftung": 50000,
+      "formen": ["quader", "rolle", "sperrig"],
+      "link": "https://www.myhermes.de/versenden/paketschein-erstellen/?country=DE&parcelclass=XXL",
+      "quellen": ["hermes"],
+      "beleg": ["HER-2026-XXL"],
+      "fassungen": [{"grenzen": {"laengstePlusKuerzeste": 2000, "mittlere": 500, "liter": 450, "gewicht": 31500}, "preise": {"haustuer": {"abholung": 3399}}}]
+    },
+    {
+      "id": "hermes-gepaeck-shop",
+      "anbieter": "hermes",
+      "name": "Reisegepäck, Abgabe im Shop",
+      "verfolgung": "voll",
+      "haftung": 100000,
+      "inhalt": ["gepaeck"],
+      "formen": ["quader", "rolle", "sperrig"],
+      "hinweise": ["Nur für Koffer, Reisetaschen und ähnliches Reisegepäck.", "Auf Inseln ohne Brücke zum Festland und auf Sylt 7,00 € Zuschlag."],
+      "link": "https://www.myhermes.de/versenden/gepaeckabholung/",
+      "quellen": ["hermesg"],
+      "beleg": ["HER-2026-GEPAECK-REGELN"],
+      "fassungen": [{"grenzen": {"laengstePlusKuerzeste": 1200, "gewicht": 25000}, "preise": {"paketshop": {"online": 1995}, "haustuer": {"online": 1995}}}]
+    },
+    {
+      "id": "hermes-gepaeck-abholung",
+      "anbieter": "hermes",
+      "name": "Reisegepäck mit Abholung",
+      "verfolgung": "voll",
+      "haftung": 100000,
+      "inhalt": ["gepaeck"],
+      "formen": ["quader", "rolle", "sperrig"],
+      "hinweise": ["Nur für Koffer, Reisetaschen und ähnliches Reisegepäck.", "Auf Inseln ohne Brücke zum Festland und auf Sylt 7,00 € Zuschlag."],
+      "link": "https://www.myhermes.de/versenden/gepaeckabholung/",
+      "quellen": ["hermesg"],
+      "beleg": ["HER-2026-GEPAECK-REGELN"],
+      "fassungen": [{"grenzen": {"max": [1200, 600, 600], "gewicht": 31500}, "preise": {"haustuer": {"abholung": 2495}}}]
+    },
+    {
+      "id": "gls-xs",
+      "anbieter": "gls",
+      "name": "Paket XS",
+      "verfolgung": "voll",
+      "haftung": 75000,
+      "laufzeit": "1 Werktag",
+      "hinweise": ["Auf Nord- und Ostseeinseln 13,95 € Zuschlag.", "Barzahlung im Paketshop ist möglich, die Preise dafür veröffentlicht GLS nicht."],
+      "link": "https://www.gls-pakete.de/privatkunden/paketversand/paketkonfiguration?destination=de&size=xs",
+      "quellen": ["gls"],
+      "beleg": ["GLS-2026-XS", "GLS-2026-HAFTUNG"],
+      "fassungen": [{"grenzen": {"laengstePlusKuerzeste": 350, "gewicht": 40000}, "preise": {"paketshop": {"online": 329}, "haustuer": {"online": 459}}}]
+    },
+    {
+      "id": "gls-s",
+      "anbieter": "gls",
+      "name": "Paket S",
+      "verfolgung": "voll",
+      "haftung": 75000,
+      "laufzeit": "1 Werktag",
+      "hinweise": ["Auf Nord- und Ostseeinseln 13,95 € Zuschlag.", "Barzahlung im Paketshop ist möglich, die Preise dafür veröffentlicht GLS nicht."],
+      "link": "https://www.gls-pakete.de/privatkunden/paketversand/paketkonfiguration?destination=de&size=s",
+      "quellen": ["gls"],
+      "beleg": ["GLS-2026-S", "GLS-2026-HAFTUNG"],
+      "fassungen": [{"grenzen": {"laengstePlusKuerzeste": 500, "gewicht": 40000}, "preise": {"paketshop": {"online": 389}, "haustuer": {"online": 549}}}]
+    },
+    {
+      "id": "gls-m",
+      "anbieter": "gls",
+      "name": "Paket M",
+      "verfolgung": "voll",
+      "haftung": 75000,
+      "laufzeit": "1 Werktag",
+      "hinweise": ["Auf Nord- und Ostseeinseln 13,95 € Zuschlag.", "Barzahlung im Paketshop ist möglich, die Preise dafür veröffentlicht GLS nicht."],
+      "link": "https://www.gls-pakete.de/privatkunden/paketversand/paketkonfiguration?destination=de&size=m",
+      "quellen": ["gls"],
+      "beleg": ["GLS-2026-M", "GLS-2026-HAFTUNG"],
+      "fassungen": [{"grenzen": {"laengstePlusKuerzeste": 700, "gewicht": 40000}, "preise": {"paketshop": {"online": 559}, "haustuer": {"online": 689}}}]
+    },
+    {
+      "id": "gls-l",
+      "anbieter": "gls",
+      "name": "Paket L",
+      "verfolgung": "voll",
+      "haftung": 75000,
+      "laufzeit": "1 Werktag",
+      "hinweise": ["Auf Nord- und Ostseeinseln 13,95 € Zuschlag.", "Barzahlung im Paketshop ist möglich, die Preise dafür veröffentlicht GLS nicht."],
+      "link": "https://www.gls-pakete.de/privatkunden/paketversand/paketkonfiguration?destination=de&size=l",
+      "quellen": ["gls"],
+      "beleg": ["GLS-2026-L", "GLS-2026-HAFTUNG"],
+      "fassungen": [{"grenzen": {"laengstePlusKuerzeste": 900, "gewicht": 40000}, "preise": {"paketshop": {"online": 1000}, "haustuer": {"online": 1099}}}]
+    },
+    {
+      "id": "gls-xl",
+      "anbieter": "gls",
+      "name": "Paket XL",
+      "verfolgung": "voll",
+      "haftung": 75000,
+      "laufzeit": "1 Werktag",
+      "hinweise": ["Auf Nord- und Ostseeinseln 13,95 € Zuschlag.", "Barzahlung im Paketshop ist möglich, die Preise dafür veröffentlicht GLS nicht."],
+      "link": "https://www.gls-pakete.de/privatkunden/paketversand/paketkonfiguration?destination=de&size=xl",
+      "quellen": ["gls"],
+      "beleg": ["GLS-2026-XL", "GLS-2026-HAFTUNG"],
+      "fassungen": [
+        {
+          "grenzen": {"max": [2000, 800, 600], "gurtmass": 3000, "gewicht": 40000},
+          "preise": {"paketshop": {"online": 2599}, "haustuer": {"online": 2599}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-xs-shop",
+      "anbieter": "dpd",
+      "name": "Shop2Shop XS",
+      "verfolgung": "voll",
+      "haftung": 26500,
+      "laufzeit": "meist 1 bis 2 Tage",
+      "hinweise": ["Nur quaderförmige Kartons.", "Auf Inseln 15,00 € Zuschlag."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-SHOP2SHOP", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 350, "max": [1000, 1000, 1000], "gurtmass": 2500, "gewicht": 20000},
+          "preise": {"paketshop": {"online": 359}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-xs",
+      "anbieter": "dpd",
+      "name": "Classic XS",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "laufzeit": "meist 1 bis 2 Tage",
+      "wegGrenzen": {"abholung": {"max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500}},
+      "hinweise": ["Nur quaderförmige Kartons.", "Auf Inseln 15,00 € Zuschlag."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-CLASSIC", "DPD-2026-PREISE-ABHOLUNG", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 350, "max": [1000, 1000, 1000], "gurtmass": 2500, "gewicht": 20000},
+          "preise": {"haustuer": {"online": 515, "abholung": 829}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-xs-express",
+      "anbieter": "dpd",
+      "name": "Express XS",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 1,
+      "laufzeit": "nächster Tag, Montag bis Freitag",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-EXPRESS", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 350, "max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500},
+          "preise": {"haustuer": {"abholung": 1900}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-xs-12",
+      "anbieter": "dpd",
+      "name": "Express vor 12 Uhr XS",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 2,
+      "laufzeit": "nächster Tag vor 12 Uhr, Montag bis Freitag",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-12UHR", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 350, "max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500},
+          "preise": {"haustuer": {"abholung": 2400}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-xs-12sa",
+      "anbieter": "dpd",
+      "name": "Express Samstag vor 12 Uhr XS",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 2,
+      "laufzeit": "Samstag vor 12 Uhr",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-12UHR", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 350, "max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500},
+          "preise": {"haustuer": {"abholung": 4600}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-s-shop",
+      "anbieter": "dpd",
+      "name": "Shop2Shop S",
+      "verfolgung": "voll",
+      "haftung": 26500,
+      "laufzeit": "meist 1 bis 2 Tage",
+      "hinweise": ["Nur quaderförmige Kartons.", "Auf Inseln 15,00 € Zuschlag."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-SHOP2SHOP", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 500, "max": [1000, 1000, 1000], "gurtmass": 2500, "gewicht": 20000},
+          "preise": {"paketshop": {"online": 409}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-s",
+      "anbieter": "dpd",
+      "name": "Classic S",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "laufzeit": "meist 1 bis 2 Tage",
+      "wegGrenzen": {"abholung": {"max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500}},
+      "hinweise": ["Nur quaderförmige Kartons.", "Auf Inseln 15,00 € Zuschlag."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-CLASSIC", "DPD-2026-PREISE-ABHOLUNG", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 500, "max": [1000, 1000, 1000], "gurtmass": 2500, "gewicht": 20000},
+          "preise": {"haustuer": {"online": 545, "abholung": 829}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-s-express",
+      "anbieter": "dpd",
+      "name": "Express S",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 1,
+      "laufzeit": "nächster Tag, Montag bis Freitag",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-EXPRESS", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 500, "max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500},
+          "preise": {"haustuer": {"abholung": 1900}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-s-12",
+      "anbieter": "dpd",
+      "name": "Express vor 12 Uhr S",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 2,
+      "laufzeit": "nächster Tag vor 12 Uhr, Montag bis Freitag",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-12UHR", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 500, "max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500},
+          "preise": {"haustuer": {"abholung": 2400}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-s-12sa",
+      "anbieter": "dpd",
+      "name": "Express Samstag vor 12 Uhr S",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 2,
+      "laufzeit": "Samstag vor 12 Uhr",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-12UHR", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 500, "max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500},
+          "preise": {"haustuer": {"abholung": 4600}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-m-shop",
+      "anbieter": "dpd",
+      "name": "Shop2Shop M",
+      "verfolgung": "voll",
+      "haftung": 26500,
+      "laufzeit": "meist 1 bis 2 Tage",
+      "hinweise": ["Nur quaderförmige Kartons.", "Auf Inseln 15,00 € Zuschlag."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-SHOP2SHOP", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 700, "max": [1000, 1000, 1000], "gurtmass": 2500, "gewicht": 20000},
+          "preise": {"paketshop": {"online": 578}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-m",
+      "anbieter": "dpd",
+      "name": "Classic M",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "laufzeit": "meist 1 bis 2 Tage",
+      "wegGrenzen": {"abholung": {"max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500}},
+      "hinweise": ["Nur quaderförmige Kartons.", "Auf Inseln 15,00 € Zuschlag."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-CLASSIC", "DPD-2026-PREISE-ABHOLUNG", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 700, "max": [1000, 1000, 1000], "gurtmass": 2500, "gewicht": 20000},
+          "preise": {"haustuer": {"online": 695, "abholung": 1190}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-m-express",
+      "anbieter": "dpd",
+      "name": "Express M",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 1,
+      "laufzeit": "nächster Tag, Montag bis Freitag",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-EXPRESS", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 700, "max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500},
+          "preise": {"haustuer": {"abholung": 2200}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-m-12",
+      "anbieter": "dpd",
+      "name": "Express vor 12 Uhr M",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 2,
+      "laufzeit": "nächster Tag vor 12 Uhr, Montag bis Freitag",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-12UHR", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 700, "max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500},
+          "preise": {"haustuer": {"abholung": 2700}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-m-12sa",
+      "anbieter": "dpd",
+      "name": "Express Samstag vor 12 Uhr M",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 2,
+      "laufzeit": "Samstag vor 12 Uhr",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-12UHR", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 700, "max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500},
+          "preise": {"haustuer": {"abholung": 4900}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-l-shop",
+      "anbieter": "dpd",
+      "name": "Shop2Shop L",
+      "verfolgung": "voll",
+      "haftung": 26500,
+      "laufzeit": "meist 1 bis 2 Tage",
+      "hinweise": ["Nur quaderförmige Kartons.", "Auf Inseln 15,00 € Zuschlag."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-SHOP2SHOP", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 900, "max": [1000, 1000, 1000], "gurtmass": 2500, "gewicht": 20000},
+          "preise": {"paketshop": {"online": 1079}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-l",
+      "anbieter": "dpd",
+      "name": "Classic L",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "laufzeit": "meist 1 bis 2 Tage",
+      "wegGrenzen": {"abholung": {"max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500}},
+      "hinweise": ["Nur quaderförmige Kartons.", "Auf Inseln 15,00 € Zuschlag."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-CLASSIC", "DPD-2026-PREISE-ABHOLUNG", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 900, "max": [1000, 1000, 1000], "gurtmass": 2500, "gewicht": 20000},
+          "preise": {"haustuer": {"online": 1095, "abholung": 1869}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-l-express",
+      "anbieter": "dpd",
+      "name": "Express L",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 1,
+      "laufzeit": "nächster Tag, Montag bis Freitag",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-EXPRESS", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 900, "max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500},
+          "preise": {"haustuer": {"abholung": 2920}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-l-12",
+      "anbieter": "dpd",
+      "name": "Express vor 12 Uhr L",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 2,
+      "laufzeit": "nächster Tag vor 12 Uhr, Montag bis Freitag",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-12UHR", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 900, "max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500},
+          "preise": {"haustuer": {"abholung": 3420}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-l-12sa",
+      "anbieter": "dpd",
+      "name": "Express Samstag vor 12 Uhr L",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 2,
+      "laufzeit": "Samstag vor 12 Uhr",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-12UHR", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [
+        {
+          "grenzen": {"laengstePlusKuerzeste": 900, "max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500},
+          "preise": {"haustuer": {"abholung": 5620}}
+        }
+      ]
+    },
+    {
+      "id": "dpd-xl",
+      "anbieter": "dpd",
+      "name": "Classic XL",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "laufzeit": "meist 1 bis 2 Tage",
+      "wegGrenzen": {"abholung": {"max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500}},
+      "hinweise": ["Nur quaderförmige Kartons.", "Auf Inseln 15,00 € Zuschlag."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-CLASSIC", "DPD-2026-PREISE-ABHOLUNG", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [{"grenzen": {"max": [1000, 1000, 1000], "gurtmass": 2500, "gewicht": 20000}, "preise": {"haustuer": {"online": 1869, "abholung": 2600}}}]
+    },
+    {
+      "id": "dpd-xl-express",
+      "anbieter": "dpd",
+      "name": "Express XL",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 1,
+      "laufzeit": "nächster Tag, Montag bis Freitag",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-EXPRESS", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [{"grenzen": {"max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500}, "preise": {"haustuer": {"abholung": 3600}}}]
+    },
+    {
+      "id": "dpd-xl-12",
+      "anbieter": "dpd",
+      "name": "Express vor 12 Uhr XL",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 2,
+      "laufzeit": "nächster Tag vor 12 Uhr, Montag bis Freitag",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-12UHR", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [{"grenzen": {"max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500}, "preise": {"haustuer": {"abholung": 4100}}}]
+    },
+    {
+      "id": "dpd-xl-12sa",
+      "anbieter": "dpd",
+      "name": "Express Samstag vor 12 Uhr XL",
+      "verfolgung": "voll",
+      "haftung": 52000,
+      "tempo": 2,
+      "laufzeit": "Samstag vor 12 Uhr",
+      "hinweise": ["Nur quaderförmige Kartons.", "Nicht auf Inseln."],
+      "link": "https://my.dpd.de/sending/sendparcel.aspx",
+      "quellen": ["dpd"],
+      "beleg": ["DPD-2026-PREISE-12UHR", "DPD-2026-GRENZEN", "DPD-2026-HAFTUNG-ZUSTELLART"],
+      "fassungen": [{"grenzen": {"max": [1750, 1750, 1750], "gurtmass": 3000, "gewicht": 31500}, "preise": {"haustuer": {"abholung": 6300}}}]
+    },
+    {
+      "id": "ups-standard-2",
+      "anbieter": "ups",
+      "name": "Standard bis 2 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-STANDARD", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 2000},
+          "preise": {"haustuer": {"online": 657, "abholung": 957}}
+        }
+      ]
+    },
+    {
+      "id": "ups-standard-2-ap",
+      "anbieter": "ups",
+      "name": "Standard an Access Point bis 2 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-STANDARD", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT", "UPS-2026-ACCESS-POINT-MASS"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [970, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 2000},
+          "preise": {"paketshop": {"online": 538, "abholung": 838}}
+        }
+      ]
+    },
+    {
+      "id": "ups-standard-5",
+      "anbieter": "ups",
+      "name": "Standard bis 5 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-STANDARD", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 5000},
+          "preise": {"haustuer": {"online": 821, "abholung": 1121}}
+        }
+      ]
+    },
+    {
+      "id": "ups-standard-5-ap",
+      "anbieter": "ups",
+      "name": "Standard an Access Point bis 5 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-STANDARD", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT", "UPS-2026-ACCESS-POINT-MASS"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [970, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 5000},
+          "preise": {"paketshop": {"online": 702, "abholung": 1002}}
+        }
+      ]
+    },
+    {
+      "id": "ups-standard-10",
+      "anbieter": "ups",
+      "name": "Standard bis 10 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-STANDARD", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 10000},
+          "preise": {"haustuer": {"online": 1205, "abholung": 1505}}
+        }
+      ]
+    },
+    {
+      "id": "ups-standard-10-ap",
+      "anbieter": "ups",
+      "name": "Standard an Access Point bis 10 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-STANDARD", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT", "UPS-2026-ACCESS-POINT-MASS"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [970, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 10000},
+          "preise": {"paketshop": {"online": 1086, "abholung": 1386}}
+        }
+      ]
+    },
+    {
+      "id": "ups-standard-15",
+      "anbieter": "ups",
+      "name": "Standard bis 15 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-STANDARD", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 15000},
+          "preise": {"haustuer": {"online": 2082, "abholung": 2382}}
+        }
+      ]
+    },
+    {
+      "id": "ups-standard-15-ap",
+      "anbieter": "ups",
+      "name": "Standard an Access Point bis 15 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-STANDARD", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT", "UPS-2026-ACCESS-POINT-MASS"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [970, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 15000},
+          "preise": {"paketshop": {"online": 1963, "abholung": 2263}}
+        }
+      ]
+    },
+    {
+      "id": "ups-standard-20",
+      "anbieter": "ups",
+      "name": "Standard bis 20 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-STANDARD", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 20000},
+          "preise": {"haustuer": {"online": 2193, "abholung": 2493}}
+        }
+      ]
+    },
+    {
+      "id": "ups-standard-20-ap",
+      "anbieter": "ups",
+      "name": "Standard an Access Point bis 20 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-STANDARD", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT", "UPS-2026-ACCESS-POINT-MASS"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [970, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 20000},
+          "preise": {"paketshop": {"online": 2074, "abholung": 2374}}
+        }
+      ]
+    },
+    {
+      "id": "ups-standard-25",
+      "anbieter": "ups",
+      "name": "Standard bis 25 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-STANDARD", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 25000},
+          "preise": {"haustuer": {"online": 2412, "abholung": 2712}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-saver-2",
+      "anbieter": "ups",
+      "name": "Express Saver bis 2 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 1,
+      "laufzeit": "nächster Werktag",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-SAVER", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 2000},
+          "preise": {"haustuer": {"online": 1756, "abholung": 2056}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-saver-5",
+      "anbieter": "ups",
+      "name": "Express Saver bis 5 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 1,
+      "laufzeit": "nächster Werktag",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-SAVER", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 5000},
+          "preise": {"haustuer": {"online": 1927, "abholung": 2227}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-saver-10",
+      "anbieter": "ups",
+      "name": "Express Saver bis 10 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 1,
+      "laufzeit": "nächster Werktag",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-SAVER", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 10000},
+          "preise": {"haustuer": {"online": 2891, "abholung": 3191}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-saver-15",
+      "anbieter": "ups",
+      "name": "Express Saver bis 15 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 1,
+      "laufzeit": "nächster Werktag",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-SAVER", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 15000},
+          "preise": {"haustuer": {"online": 3741, "abholung": 4041}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-saver-20",
+      "anbieter": "ups",
+      "name": "Express Saver bis 20 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 1,
+      "laufzeit": "nächster Werktag",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-SAVER", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 20000},
+          "preise": {"haustuer": {"online": 3967, "abholung": 4267}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-saver-25",
+      "anbieter": "ups",
+      "name": "Express Saver bis 25 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 1,
+      "laufzeit": "nächster Werktag",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-SAVER", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 25000},
+          "preise": {"haustuer": {"online": 4195, "abholung": 4495}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-1200-2",
+      "anbieter": "ups",
+      "name": "Express 12:00 bis 2 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 2,
+      "laufzeit": "nächster Werktag bis 12 Uhr",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-1200", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 2000},
+          "preise": {"haustuer": {"online": 2704, "abholung": 3004}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-1200-5",
+      "anbieter": "ups",
+      "name": "Express 12:00 bis 5 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 2,
+      "laufzeit": "nächster Werktag bis 12 Uhr",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-1200", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 5000},
+          "preise": {"haustuer": {"online": 2874, "abholung": 3174}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-1200-10",
+      "anbieter": "ups",
+      "name": "Express 12:00 bis 10 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 2,
+      "laufzeit": "nächster Werktag bis 12 Uhr",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-1200", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 10000},
+          "preise": {"haustuer": {"online": 3945, "abholung": 4245}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-1200-15",
+      "anbieter": "ups",
+      "name": "Express 12:00 bis 15 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 2,
+      "laufzeit": "nächster Werktag bis 12 Uhr",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-1200", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 15000},
+          "preise": {"haustuer": {"online": 4853, "abholung": 5153}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-1200-20",
+      "anbieter": "ups",
+      "name": "Express 12:00 bis 20 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 2,
+      "laufzeit": "nächster Werktag bis 12 Uhr",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-1200", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 20000},
+          "preise": {"haustuer": {"online": 4966, "abholung": 5266}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-1200-25",
+      "anbieter": "ups",
+      "name": "Express 12:00 bis 25 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 2,
+      "laufzeit": "nächster Werktag bis 12 Uhr",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-1200", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 25000},
+          "preise": {"haustuer": {"online": 5193, "abholung": 5493}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-2",
+      "anbieter": "ups",
+      "name": "Express bis 2 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 3,
+      "laufzeit": "nächster Werktag, früher Vormittag laut UPS",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-EXPRESS", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 2000},
+          "preise": {"haustuer": {"online": 3514, "abholung": 3814}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-5",
+      "anbieter": "ups",
+      "name": "Express bis 5 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 3,
+      "laufzeit": "nächster Werktag, früher Vormittag laut UPS",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-EXPRESS", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 5000},
+          "preise": {"haustuer": {"online": 3684, "abholung": 3984}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-10",
+      "anbieter": "ups",
+      "name": "Express bis 10 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 3,
+      "laufzeit": "nächster Werktag, früher Vormittag laut UPS",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-EXPRESS", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 10000},
+          "preise": {"haustuer": {"online": 4648, "abholung": 4948}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-15",
+      "anbieter": "ups",
+      "name": "Express bis 15 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 3,
+      "laufzeit": "nächster Werktag, früher Vormittag laut UPS",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-EXPRESS", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 15000},
+          "preise": {"haustuer": {"online": 5555, "abholung": 5855}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-20",
+      "anbieter": "ups",
+      "name": "Express bis 20 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 3,
+      "laufzeit": "nächster Werktag, früher Vormittag laut UPS",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-EXPRESS", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 20000},
+          "preise": {"haustuer": {"online": 5669, "abholung": 5969}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-25",
+      "anbieter": "ups",
+      "name": "Express bis 25 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 3,
+      "laufzeit": "nächster Werktag, früher Vormittag laut UPS",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-EXPRESS", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 25000},
+          "preise": {"haustuer": {"online": 5895, "abholung": 6195}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-plus-2",
+      "anbieter": "ups",
+      "name": "Express Plus bis 2 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 4,
+      "laufzeit": "nächster Werktag, früheste Zustellung laut UPS",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-PLUS", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 2000},
+          "preise": {"haustuer": {"online": 6046, "abholung": 6346}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-plus-5",
+      "anbieter": "ups",
+      "name": "Express Plus bis 5 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 4,
+      "laufzeit": "nächster Werktag, früheste Zustellung laut UPS",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-PLUS", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 5000},
+          "preise": {"haustuer": {"online": 6209, "abholung": 6509}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-plus-10",
+      "anbieter": "ups",
+      "name": "Express Plus bis 10 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 4,
+      "laufzeit": "nächster Werktag, früheste Zustellung laut UPS",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-PLUS", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 10000},
+          "preise": {"haustuer": {"online": 8747, "abholung": 9047}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-plus-15",
+      "anbieter": "ups",
+      "name": "Express Plus bis 15 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 4,
+      "laufzeit": "nächster Werktag, früheste Zustellung laut UPS",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-PLUS", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 15000},
+          "preise": {"haustuer": {"online": 9610, "abholung": 9910}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-plus-20",
+      "anbieter": "ups",
+      "name": "Express Plus bis 20 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 4,
+      "laufzeit": "nächster Werktag, früheste Zustellung laut UPS",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-PLUS", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 20000},
+          "preise": {"haustuer": {"online": 9719, "abholung": 10019}}
+        }
+      ]
+    },
+    {
+      "id": "ups-express-plus-25",
+      "anbieter": "ups",
+      "name": "Express Plus bis 25 kg",
+      "verfolgung": "voll",
+      "haftung": 51000,
+      "hinweise": [
+        "Über 25 kg, 100 cm Länge oder 76 cm zweiter Seite verlangt UPS Zuschläge. Solche Pakete sind hier nicht berechnet.",
+        "Zusatzdeckung gegen Aufpreis möglich. Den Preis nennt der Onlinetarif nicht.",
+        "Für große leichte Pakete rechnen wir vorsichtig mit Volumengewicht (Liter geteilt durch 5). Den Endpreis zeigt UPS vor dem Kauf."
+      ],
+      "link": "https://www.ups.com/de/de/support/shipping-support/shipping-costs-rates",
+      "tempo": 4,
+      "laufzeit": "nächster Werktag, früheste Zustellung laut UPS",
+      "quellen": ["ups"],
+      "beleg": ["UPS-2026-PLUS", "UPS-2026-ZUSCHLAEGE", "UPS-2026-HAFTUNG", "UPS-2026-HANDHABUNG", "UPS-2026-GROSSPAKET", "UPS-2026-VOLUMENGEWICHT"],
+      "fassungen": [
+        {
+          "bis": "2026-12-20",
+          "danach": "offen",
+          "grenzen": {"max": [1000, 760, 760], "gurtmass": 3000, "volumenteiler": 5, "gewicht": 25000},
+          "preise": {"haustuer": {"online": 9935, "abholung": 10235}}
+        }
+      ]
+    },
+    {
+      "id": "nordkurier-standard",
+      "anbieter": "nordkurier",
+      "name": "Standardbrief",
+      "hinweise": ["Ob der Preis 2027 unverändert bleibt, nennt die Seite nicht."],
+      "link": "https://www.nordkurier-briefdienst.de/privatkunden/briefe/",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["nordkurier"],
+      "beleg": ["NKB-2026-PREISE-ORIGINAL"],
+      "fassungen": [{"grenzen": {"min": [140, 90, 0], "max": [235, 125, 5], "gewicht": 20}, "preise": {"briefkasten": {"filiale": 90}}}]
+    },
+    {
+      "id": "nordkurier-kompakt",
+      "anbieter": "nordkurier",
+      "name": "Kompaktbrief",
+      "hinweise": ["Ob der Preis 2027 unverändert bleibt, nennt die Seite nicht."],
+      "link": "https://www.nordkurier-briefdienst.de/privatkunden/briefe/",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["nordkurier"],
+      "beleg": ["NKB-2026-PREISE-ORIGINAL"],
+      "fassungen": [{"grenzen": {"min": [100, 70, 0], "max": [235, 125, 10], "gewicht": 50}, "preise": {"briefkasten": {"filiale": 105}}}]
+    },
+    {
+      "id": "nordkurier-gross",
+      "anbieter": "nordkurier",
+      "name": "Großbrief",
+      "hinweise": ["Ob der Preis 2027 unverändert bleibt, nennt die Seite nicht."],
+      "link": "https://www.nordkurier-briefdienst.de/privatkunden/briefe/",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["nordkurier"],
+      "beleg": ["NKB-2026-PREISE-ORIGINAL"],
+      "fassungen": [{"grenzen": {"min": [100, 70, 0], "max": [353, 250, 20], "gewicht": 500}, "preise": {"briefkasten": {"filiale": 175}}}]
+    },
+    {
+      "id": "nordkurier-maxi",
+      "anbieter": "nordkurier",
+      "name": "Maxibrief",
+      "hinweise": ["Ob der Preis 2027 unverändert bleibt, nennt die Seite nicht."],
+      "link": "https://www.nordkurier-briefdienst.de/privatkunden/briefe/",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["nordkurier"],
+      "beleg": ["NKB-2026-PREISE-ORIGINAL"],
+      "fassungen": [{"grenzen": {"min": [100, 70, 0], "max": [353, 250, 50], "gewicht": 1000}, "preise": {"briefkasten": {"filiale": 285}}}]
+    },
+    {
+      "id": "pin-standard-pin",
+      "anbieter": "pin",
+      "name": "Standardbrief, Ziel im PIN-Gebiet",
+      "hinweise": ["Bruttopreis. Die Seite nennt kein Gültigkeitsdatum."],
+      "link": "https://pin-ag.de/versenden/standardbriefe",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["pin"],
+      "beleg": ["PIN-2026-PREISE-ORIGINAL"],
+      "fassungen": [{"grenzen": {"max": [235, 125, 5], "gewicht": 20}, "preise": {"briefkasten": {"filiale": 101}}}]
+    },
+    {
+      "id": "pin-kompakt-pin",
+      "anbieter": "pin",
+      "name": "Kompaktbrief, Ziel im PIN-Gebiet",
+      "hinweise": ["Bruttopreis. Die Seite nennt kein Gültigkeitsdatum."],
+      "link": "https://pin-ag.de/versenden/standardbriefe",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["pin"],
+      "beleg": ["PIN-2026-PREISE-ORIGINAL"],
+      "fassungen": [{"grenzen": {"max": [235, 125, 10], "gewicht": 50}, "preise": {"briefkasten": {"filiale": 119}}}]
+    },
+    {
+      "id": "pin-gross-pin",
+      "anbieter": "pin",
+      "name": "Großbrief, Ziel im PIN-Gebiet",
+      "hinweise": ["Bruttopreis. Die Seite nennt kein Gültigkeitsdatum."],
+      "link": "https://pin-ag.de/versenden/standardbriefe",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["pin"],
+      "beleg": ["PIN-2026-PREISE-ORIGINAL"],
+      "fassungen": [{"grenzen": {"max": [353, 250, 20], "gewicht": 500}, "preise": {"briefkasten": {"filiale": 202}}}]
+    },
+    {
+      "id": "pin-maxi-pin",
+      "anbieter": "pin",
+      "name": "Maxibrief, Ziel im PIN-Gebiet",
+      "hinweise": ["Bruttopreis. Die Seite nennt kein Gültigkeitsdatum."],
+      "link": "https://pin-ag.de/versenden/standardbriefe",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["pin"],
+      "beleg": ["PIN-2026-PREISE-ORIGINAL"],
+      "fassungen": [{"grenzen": {"max": [353, 250, 50], "gewicht": 1000}, "preise": {"briefkasten": {"filiale": 333}}}]
+    },
+    {
+      "id": "pin-maxi2-pin",
+      "anbieter": "pin",
+      "name": "Maxibrief bis 2 kg, nur Berlin, Ziel im PIN-Gebiet",
+      "hinweise": ["Bruttopreis. Die Seite nennt kein Gültigkeitsdatum."],
+      "link": "https://pin-ag.de/versenden/standardbriefe",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["pin"],
+      "beleg": ["PIN-2026-PREISE-ORIGINAL"],
+      "fassungen": [{"grenzen": {"max": [353, 250, 50], "gewicht": 2000}, "preise": {"briefkasten": {"filiale": 595}}}]
+    },
+    {
+      "id": "pin-standard-post",
+      "anbieter": "pin",
+      "name": "Standardbrief, Ziel außerhalb",
+      "hinweise": ["Bruttopreis. Die Seite nennt kein Gültigkeitsdatum."],
+      "link": "https://pin-ag.de/versenden/standardbriefe",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["pin"],
+      "beleg": ["PIN-2026-PREISE-ORIGINAL"],
+      "fassungen": [{"grenzen": {"max": [235, 125, 5], "gewicht": 20}, "preise": {"briefkasten": {"filiale": 109}}}]
+    },
+    {
+      "id": "pin-kompakt-post",
+      "anbieter": "pin",
+      "name": "Kompaktbrief, Ziel außerhalb",
+      "hinweise": ["Bruttopreis. Die Seite nennt kein Gültigkeitsdatum."],
+      "link": "https://pin-ag.de/versenden/standardbriefe",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["pin"],
+      "beleg": ["PIN-2026-PREISE-ORIGINAL"],
+      "fassungen": [{"grenzen": {"max": [235, 125, 10], "gewicht": 50}, "preise": {"briefkasten": {"filiale": 127}}}]
+    },
+    {
+      "id": "pin-gross-post",
+      "anbieter": "pin",
+      "name": "Großbrief, Ziel außerhalb",
+      "hinweise": ["Bruttopreis. Die Seite nennt kein Gültigkeitsdatum."],
+      "link": "https://pin-ag.de/versenden/standardbriefe",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["pin"],
+      "beleg": ["PIN-2026-PREISE-ORIGINAL"],
+      "fassungen": [{"grenzen": {"max": [353, 250, 20], "gewicht": 500}, "preise": {"briefkasten": {"filiale": 211}}}]
+    },
+    {
+      "id": "pin-maxi-post",
+      "anbieter": "pin",
+      "name": "Maxibrief, Ziel außerhalb",
+      "hinweise": ["Bruttopreis. Die Seite nennt kein Gültigkeitsdatum."],
+      "link": "https://pin-ag.de/versenden/standardbriefe",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["pin"],
+      "beleg": ["PIN-2026-PREISE-ORIGINAL"],
+      "fassungen": [{"grenzen": {"max": [353, 250, 50], "gewicht": 1000}, "preise": {"briefkasten": {"filiale": 342}}}]
+    },
+    {
+      "id": "arriva-m",
+      "anbieter": "arriva",
+      "name": "M-Brief",
+      "hinweise": ["Mindestbestellwert 7,50 €.", "Kostenlose Sendungsverfolgung nur im Zustellgebiet von Arriva.", "Ob der Preis 2027 gleich bleibt, nennt die Seite nicht."],
+      "link": "https://www.arriva-service.de/privatkunden/labelbestellung/",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["arriva"],
+      "beleg": ["ARV-2026-M", "ARV-2026-MINDESTBESTELLWERT"],
+      "fassungen": [{"grenzen": {"max": [235, 125, 10], "gewicht": 20}, "preise": {"briefkasten": {"online": 90}}}]
+    },
+    {
+      "id": "arriva-m-kompakt",
+      "anbieter": "arriva",
+      "name": "M-Kompakt-Brief",
+      "hinweise": ["Mindestbestellwert 7,50 €.", "Kostenlose Sendungsverfolgung nur im Zustellgebiet von Arriva.", "Ob der Preis 2027 gleich bleibt, nennt die Seite nicht."],
+      "link": "https://www.arriva-service.de/privatkunden/labelbestellung/",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["arriva"],
+      "beleg": ["ARV-2026-M-KOMPAKT", "ARV-2026-MINDESTBESTELLWERT"],
+      "fassungen": [{"grenzen": {"max": [235, 125, 10], "gewicht": 50}, "preise": {"briefkasten": {"online": 105}}}]
+    },
+    {
+      "id": "arriva-l",
+      "anbieter": "arriva",
+      "name": "L-Brief",
+      "hinweise": ["Mindestbestellwert 7,50 €.", "Kostenlose Sendungsverfolgung nur im Zustellgebiet von Arriva.", "Ob der Preis 2027 gleich bleibt, nennt die Seite nicht."],
+      "link": "https://www.arriva-service.de/privatkunden/labelbestellung/",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["arriva"],
+      "beleg": ["ARV-2026-L", "ARV-2026-MINDESTBESTELLWERT"],
+      "fassungen": [{"grenzen": {"max": [353, 250, 20], "gewicht": 500}, "preise": {"briefkasten": {"online": 171}}}]
+    },
+    {
+      "id": "arriva-xl",
+      "anbieter": "arriva",
+      "name": "XL-Brief",
+      "hinweise": ["Mindestbestellwert 7,50 €.", "Kostenlose Sendungsverfolgung nur im Zustellgebiet von Arriva.", "Ob der Preis 2027 gleich bleibt, nennt die Seite nicht."],
+      "link": "https://www.arriva-service.de/privatkunden/labelbestellung/",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["arriva"],
+      "beleg": ["ARV-2026-XL", "ARV-2026-MINDESTBESTELLWERT"],
+      "fassungen": [{"grenzen": {"max": [353, 250, 30], "gewicht": 1000}, "preise": {"briefkasten": {"online": 287}}}]
+    },
+    {
+      "id": "arriva-xxl",
+      "anbieter": "arriva",
+      "name": "XXL-Brief",
+      "hinweise": ["Mindestbestellwert 7,50 €.", "In den Briefkasten nur bis 3,5 cm Höhe.", "Kostenlose Sendungsverfolgung nur im Zustellgebiet von Arriva.", "Ob der Preis 2027 gleich bleibt, nennt die Seite nicht."],
+      "link": "https://www.arriva-service.de/privatkunden/labelbestellung/",
+      "verfolgung": "keine",
+      "haftung": 0,
+      "quellen": ["arriva"],
+      "beleg": ["ARV-2026-XXL", "ARV-2026-MINDESTBESTELLWERT"],
+      "fassungen": [{"grenzen": {"max": [400, 280, 50], "gewicht": 2000}, "preise": {"briefkasten": {"online": 495}}}]
+    }
+  ]
+}

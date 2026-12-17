@@ -1,339 +1,130 @@
 <!doctype html>
-<html lang="de" data-theme="dark">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta
-            name="description"
-            content="Punk Shipping Calculator - Vergleiche Versandkosten von Deutsche Post, DHL, Hermes, GLS und Arriva. Rebellisch einfach."
-        />
-        <meta
-            name="keywords"
-            content="Versandkosten, vergleichen, DHL, Deutsche Post, Hermes, Arriva, GLS, Versandkostenrechner"
-        />
-
-        <title>📦 PUNK SHIPPING - Versandkostenrechner</title>
-
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap"
-            rel="stylesheet"
-        />
-
-        <!-- Styles -->
-        <link rel="stylesheet" href="css/style.css" />
-    </head>
-    <body>
-        <!-- ═══════════════════════════════════════════════════════════════
-         HEADER - Der rebellische Kopf
-         ═══════════════════════════════════════════════════════════════ -->
-        <header class="punk-header">
-            <div class="header-content">
-                <!-- FIX: Emoji separat für korrekten Glitch-Effekt -->
-                <h1 class="main-title">
-                    <span class="emoji" aria-hidden="true">📦</span>
-                    <span class="glitch" data-text="PUNK SHIPPING"
-                        >PUNK SHIPPING</span
-                    >
-                </h1>
-                <p class="tagline">
-                    Versandkosten vergleichen.
-                    <span class="highlight">Ohne Bullshit.</span>
-                </p>
-            </div>
-
-            <!-- NEU: Theme Toggle -->
-            <button
-                id="theme-toggle"
-                class="theme-toggle"
-                aria-label="Farbschema wechseln"
-                title="Dark/Light Mode umschalten"
-            >
-                <span class="theme-icon theme-icon--dark">🌙</span>
-                <span class="theme-icon theme-icon--light">☀️</span>
-            </button>
-        </header>
-
-        <!-- ═══════════════════════════════════════════════════════════════
-         MAIN - Hier passiert die Magie
-         ═══════════════════════════════════════════════════════════════ -->
-        <main class="container">
-            <!-- ─────────────────────────────────────────────────────────────
-             INPUT SECTION - Die Eingabefelder
-             ───────────────────────────────────────────────────────────── -->
-            <section class="input-section" aria-label="Paketdaten eingeben">
-                <div class="input-group">
-                    <div class="input-card dimensions">
-                        <h2>📐 Abmessungen</h2>
-                        <div class="dimension-inputs">
-                            <div class="input-wrapper">
-                                <label for="side1">Länge</label>
-                                <div class="input-with-unit">
-                                    <input
-                                        type="number"
-                                        id="side1"
-                                        placeholder="0"
-                                        min="0"
-                                        step="0.1"
-                                        aria-label="Länge in Zentimeter"
-                                    />
-                                    <span class="unit">cm</span>
-                                </div>
-                            </div>
-                            <span class="separator" aria-hidden="true">×</span>
-                            <div class="input-wrapper">
-                                <label for="side2">Breite</label>
-                                <div class="input-with-unit">
-                                    <input
-                                        type="number"
-                                        id="side2"
-                                        placeholder="0"
-                                        min="0"
-                                        step="0.1"
-                                        aria-label="Breite in Zentimeter"
-                                    />
-                                    <span class="unit">cm</span>
-                                </div>
-                            </div>
-                            <span class="separator" aria-hidden="true">×</span>
-                            <div class="input-wrapper">
-                                <label for="side3">Höhe</label>
-                                <div class="input-with-unit">
-                                    <input
-                                        type="number"
-                                        id="side3"
-                                        placeholder="0"
-                                        min="0"
-                                        step="0.1"
-                                        aria-label="Höhe in Zentimeter"
-                                    />
-                                    <span class="unit">cm</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                                        <div class="input-card weight">
-                        <h2>⚖️ Gewicht</h2>
-                        <div class="weight-input">
-                            <div class="input-wrapper">
-                                <label for="weight">Gewicht</label>
-                                <div class="input-with-unit">
-                                    <input
-                                        type="number"
-                                        id="weight"
-                                        placeholder="0"
-                                        min="0"
-                                        step="1"
-                                        aria-label="Gewicht"
-                                    />
-                                    <select
-                                        id="weight-unit"
-                                        aria-label="Gewichtseinheit"
-                                    >
-                                        <option value="1">g</option>
-                                        <option value="1000">kg</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="input-card insurance">
-                        <h2>🛡️ Versicherung</h2>
-                        <div class="insurance-input">
-                            <div class="input-wrapper">
-                                <label for="min-insurance">Mindestens</label>
-                                <div class="input-with-unit">
-                                    <input
-                                        type="number"
-                                        id="min-insurance"
-                                        placeholder="0"
-                                        min="0"
-                                        step="50"
-                                        aria-label="Mindestversicherung in Euro"
-                                    />
-                                    <span class="unit">€</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="input-card actions">
-                        <button
-                            id="reset-btn"
-                            class="btn btn-reset"
-                            aria-label="Alle Eingaben zurücksetzen"
-                        >
-                            <span class="btn-icon">🔄</span>
-                            <span class="btn-text">Reset</span>
-                        </button>
-                        <!-- NEU: Share Button -->
-                        <button
-                            id="share-btn"
-                            class="btn btn-share"
-                            aria-label="Link teilen"
-                            title="Link mit aktuellen Eingaben kopieren"
-                        >
-                            <span class="btn-icon">🔗</span>
-                            <span class="btn-text">Teilen</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Live Stats -->
-                <div class="live-stats" aria-live="polite">
-                    <div class="stat">
-                        <span class="stat-label">Volumen:</span>
-                        <span class="stat-value" id="volume-display"
-                            >0 cm³</span
-                        >
-                    </div>
-                    <div class="stat">
-                        <span class="stat-label">Gurtmaß:</span>
-                        <span class="stat-value" id="girth-display">0 cm</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-label">Passende Angebote:</span>
-                        <span class="stat-value" id="count-display">-</span>
-                    </div>
-                    <!-- NEU: Günstigster Preis -->
-                    <div class="stat stat--highlight">
-                        <span class="stat-label">Günstigster Preis:</span>
-                        <span class="stat-value" id="cheapest-display">-</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ─────────────────────────────────────────────────────────────
-             RESULTS TABLE - Die Ergebnisse
-             ───────────────────────────────────────────────────────────── -->
-            <section class="results-section" aria-label="Versandoptionen">
-                <div class="table-controls">
-                    <div class="filter-chips">
-                        <button class="chip active" data-filter="all">
-                            Alle
-                        </button>
-                        <button class="chip" data-filter="Deutsche Post">
-                            🟡 Post
-                        </button>
-                        <button class="chip" data-filter="DHL">🔴 DHL</button>
-                        <button class="chip" data-filter="Hermes Europe">
-                            🟢 Hermes
-                        </button>
-                        <button class="chip" data-filter="GLS">🟣 GLS</button>
-                        <button class="chip" data-filter="Arriva">
-                            🔵 Arriva
-                        </button>
-                    </div>
-
-                    <!-- NEU: Suchfeld -->
-                    <div class="search-wrapper">
-                        <input
-                            type="search"
-                            id="search-input"
-                            class="search-input"
-                            placeholder="🔍 Produkt suchen..."
-                            aria-label="Versandprodukte durchsuchen"
-                        />
-                    </div>
-                </div>
-
-                <div class="table-container">
-                    <table id="results-table">
-                        <thead>
-                            <tr>
-                                <!-- NEU: Rang-Spalte -->
-                                <th class="rank-col">#</th>
-                                <th data-sort="company" class="sortable">
-                                    Firma <span class="sort-icon">⇅</span>
-                                </th>
-                                <th data-sort="title" class="sortable">
-                                    Produkt <span class="sort-icon">⇅</span>
-                                </th>
-                                <th
-                                    data-sort="price"
-                                    class="sortable sorted-asc"
-                                >
-                                    Preis <span class="sort-icon">↑</span>
-                                </th>
-                                <th>Link</th>
-                                <th data-sort="maxweight" class="sortable">
-                                    Max. Gewicht
-                                    <span class="sort-icon">⇅</span>
-                                </th>
-                                <th>Max. Maße</th>
-                                <th data-sort="insurance" class="sortable">
-                                    Versicherung
-                                    <span class="sort-icon">⇅</span>
-                                </th>
-                                <th>Bedingungen</th>
-                                <th>Optionen</th>
-                            </tr>
-                        </thead>
-                        <tbody id="results-body">
-                            <!-- Wird dynamisch gefüllt -->
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- NEU: Mobile Card-Container -->
-                <div id="results-cards" class="results-cards">
-                    <!-- Wird dynamisch gefüllt -->
-                </div>
-
-                <!-- Empty State -->
-                <div id="empty-state" class="empty-state hidden">
-                    <div class="empty-icon">📭</div>
-                    <h3>Keine passenden Versandoptionen</h3>
-                    <p>
-                        Dein Paket ist zu groß, zu schwer oder zu rebellisch für
-                        die Versanddienstleister.
-                    </p>
-                </div>
-
-                <!-- Loading State -->
-                <div id="loading-state" class="loading-state">
-                    <div class="loader"></div>
-                    <p>Lade Versandoptionen...</p>
-                </div>
-            </section>
-        </main>
-
-        <!-- ═══════════════════════════════════════════════════════════════
-         FOOTER - Der Abspann
-         ═══════════════════════════════════════════════════════════════ -->
-        <footer class="punk-footer">
-            <div class="footer-content">
-                <p class="disclaimer">
-                    ⚠️ Keine Gewähr für Korrektheit der Angaben. Preise können
-                    sich ändern. Surprise, I know.
-                </p>
-                <p class="credits">
-                    Made with 🖤 and too much ☕ | Daten von Deutsche Post, DHL,
-                    Hermes Europe, GLS & Arriva | Stand:
-                    <time datetime="2026-01-09">01.09.2026</time>
-                </p>
-                <p class="source">
-                    <a
-                        href="https://github.com/c-hoffmann/shipping"
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        📂 Source Code auf GitHub
-                    </a>
-                </p>
-            </div>
-        </footer>
-
-        <!-- NEU: Toast-Benachrichtigung -->
-        <div id="toast" class="toast" role="alert" aria-live="assertive">
-            <span id="toast-message"></span>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Versandkosten in Deutschland vergleichen: Briefe, Päckchen, Pakete und Express mit Haftung und Versicherung. Mit Packhilfe, ohne Cookies und ohne fremde Dienste.">
+  <title>Versandkosten vergleichen</title>
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stil.css">
+  <script type="module" src="ansicht.js"></script>
+</head>
+<body>
+  <a class="sprung" href="#antwort">Zu den Angeboten</a>
+  <form id="formular" novalidate autocomplete="off">
+    <section class="matte" aria-label="Paket">
+      <div class="kopf">
+        <h1>Was kostet der Versand?</h1>
+        <div class="rechts">
+          <label class="sprache">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5 4.5 5 11.5 0 16M10 2c-5 4.5-5 11.5 0 16"/></svg>
+            <span id="kuerzel" aria-hidden="true">DE</span>
+            <select id="sprache" aria-label="Sprache, Language"></select>
+          </label>
+          <button type="button" id="assistent">Assistent</button>
         </div>
+      </div>
+      <div class="wahl" role="radiogroup" aria-label="Was liegt vor dir?">
+        <label><input type="radio" name="modus" id="m-fertig" value="fertig">Paket ist fertig</label>
+        <label><input type="radio" name="modus" id="m-packen" value="packen">Noch unverpackt</label>
+      </div>
+      <div class="felder">
+        <div class="masse" role="group" aria-label="Maße">
+          <label class="f"><span>Länge cm</span><input id="l" inputmode="decimal"></label>
+          <label class="f"><span>Breite cm</span><input id="b" inputmode="decimal"></label>
+          <label class="f"><span>Höhe cm</span><input id="h" inputmode="decimal"></label>
+          <label class="f" hidden><span>Durchmesser cm</span><input id="d" inputmode="decimal"></label>
+        </div>
+        <div class="f">
+          <span class="einheitszeile"><label for="g">Gewicht</label> <select id="einheit" aria-label="Einheit des Gewichts"><option value="g">g</option><option value="kg">kg</option></select></span>
+          <input id="g" inputmode="decimal">
+        </div>
+        <label class="f"><span>Wert €</span><input id="wert" inputmode="decimal"></label>
+      </div>
+      <div class="buehne">
+        <svg id="bild" role="img" aria-label="Maßstäbliche Zeichnung"></svg>
+        <div class="wahl" role="radiogroup" aria-label="Form">
+          <label><input type="radio" name="form" id="f-quader" value="quader"><span id="t-quader">Eckig</span></label>
+          <label><input type="radio" name="form" id="f-rolle" value="rolle"><span id="t-rolle">Rund</span></label>
+          <label id="nur-sperrig"><input type="radio" name="form" id="f-sperrig" value="sperrig"><span>Sperrig</span></label>
+        </div>
+      </div>
+      <div id="schutz">
+        <fieldset><legend>Wie empfindlich ist es?</legend><div class="wahl" id="stufen"></div><p class="satz" id="beispiel"></p></fieldset>
+        <div class="regler">
+          <label class="zeile" for="polster"><span>Polster ringsum</span><b id="polstertext"></b></label>
+          <input type="range" id="polster" min="0" max="140" step="5">
+          <div id="stufenpreis" aria-hidden="true"></div>
+          <p class="satz" id="polsterhinweis"></p>
+        </div>
+      </div>
+    </section>
 
-        <!-- Scripts am Ende für bessere Performance -->
-        <script src="js/app.js" type="module"></script>
-    </body>
+    <main id="ergebnis">
+      <div class="wunsch">
+        <label class="f"><span>Zustellung</span>
+          <select id="zustellung"><option value="adresse">an die Adresse</option><option value="abholort">zum Abholen</option><option value="egal">beides vergleichen</option></select></label>
+        <label class="f"><span>Abgabe</span>
+          <select id="weg"><option value="selbst">selbst bringen</option><option value="abholung">abholen lassen</option><option value="online">nur online kaufen</option><option value="filiale">nur vor Ort kaufen</option><option value="egal">alle Wege</option></select></label>
+        <div class="f"><span id="dienst-titel">Paketdienste</span><button type="button" id="dienstknopf" aria-expanded="false" aria-controls="dienste" aria-describedby="dienst-titel"></button></div>
+        <div id="dienste" role="group" aria-label="Paketdienste auswählen" hidden></div>
+        <div id="mehr" class="mehr" hidden>
+          <label class="f"><span>Inhalt</span>
+            <select id="inhalt"><option value="ware">Ware oder Bücher</option><option value="dokument">Dokumente oder Ware mit Brief</option><option value="wertsachen">Schmuck, Uhren, Kunst</option><option value="gepaeck">Reisegepäck</option></select></label>
+          <label class="f"><span>Tempo</span>
+            <select id="tempo"><option value="">normal</option><option value="auch">auch Express</option><option value="nur">nur Express</option></select></label>
+          <label class="f"><span>Versandtag</span><input type="date" id="datum"></label>
+          <label class="haken"><input type="checkbox" id="verfolgung"> <span>nur mit Verfolgung</span></label>
+        </div>
+        <button type="button" id="mehrknopf" aria-expanded="false" aria-controls="mehr">Inhalt, Express, Versandtag</button>
+      </div>
+
+      <div id="antwort" tabindex="-1" aria-live="polite">
+        <p class="wie" id="wie"></p><p class="preis" id="preis"></p><p class="womit" id="womit"></p><p class="leise" id="leistung"></p>
+      </div>
+      <div class="knoepfe" id="hauptknoepfe">
+        <span id="los"></span>
+        <button type="button" class="k2" id="anleitungsknopf"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 2l7 3.6v8.8L10 18l-7-3.6V5.6zM3 5.6l7 3.7 7-3.7M10 9.3V18M6.5 3.8l7 3.7"/></svg><span>Packanleitung</span></button>
+      </div>
+      <div id="ideen"></div>
+
+      <details id="leiter" class="klappe" hidden><summary>Mehr Sicherheit oder Tempo</summary><ol></ol></details>
+
+      <section id="vergleich" aria-labelledby="vergleich-titel">
+        <div class="vergleichskopf"><h2 id="vergleich-titel">Im Vergleich</h2>
+          <label id="sortierfeld"><span class="weg">Sortieren nach</span> <select id="sortierung"><option value="preis">nach Preis</option><option value="anbieter">nach Paketdienst</option><option value="absicherung">nach Absicherung</option></select></label></div>
+        <table><caption class="weg">Passende Tarife</caption>
+          <thead class="weg"><tr><th scope="col">Paketdienst</th><th scope="col">Tarif und Leistung</th><th scope="col">Preis</th><th scope="col">Details</th></tr></thead>
+          <tbody id="zeilen"></tbody></table>
+        <div class="knoepfe"><button type="button" class="k2" id="alle"></button><button type="button" class="k2" id="gleichwertige"></button><button type="button" class="k2" id="teilen">Link kopieren</button></div>
+      </section>
+      <details id="abgelehnt" class="klappe" hidden><summary>Was knapp nicht passt</summary><ul></ul></details>
+      <details id="tarifliste" class="klappe"><summary>Alle Tarife nachschlagen</summary><div></div></details>
+      <noscript><p>Der Rechner braucht JavaScript. Es kommt nur von dieser Seite und sendet keine Eingaben.</p></noscript>
+    </main>
+  </form>
+
+  <footer>
+    <h2>Hinweise</h2>
+    <p><span id="stand"></span> <span id="wechsel"></span> <span>Ohne Gewähr, es gilt der Preis beim Anbieter.</span> <span id="namenhinweis" hidden>Tarifnamen bleiben deutsch, damit du sie beim Paketdienst wiedererkennst.</span> <span id="schaetzung">Außenmaß und Gewicht des gepackten Pakets sind geschätzt.</span> <span id="rundhinweis" hidden>Rundes wird hier im eckigen Karton gerechnet. Versandrollen nehmen nicht alle Paketdienste an, und sie können mehr kosten.</span> <span id="wertsachenhinweis">Schmuck, Uhren, Edelmetall, Kunst und Sammlerstücke nehmen viele Paketdienste nicht oder nur bis etwa 500 € an. Wähle sie unter Inhalt aus.</span></p>
+    <nav aria-label="Rechtliches"><a href="datenschutz.html">Datenschutz</a> <a href="impressum.html">Impressum</a></nav>
+  </footer>
+  <button type="button" id="leiste" hidden></button>
+
+  <dialog id="anleitung" aria-labelledby="anleitung-titel"><div class="dlg">
+    <button type="button" class="zu" id="anleitung-zu" aria-label="Schließen">×</button>
+    <h2 id="anleitung-titel">Packanleitung</h2>
+    <dl id="packdaten"></dl>
+    <ol id="packschritte"></ol>
+    <details class="klappe"><summary>Vorhandene Kartons prüfen</summary>
+      <label class="eigene"><span>Innenmaße in cm, mehrere mit Semikolon trennen</span><input id="kartons" placeholder="30 x 20 x 15; 40 x 30 x 20"></label>
+      <ul id="kartonliste" aria-live="polite"></ul></details>
+    <p class="leise klein">Gewicht und Füllmaterial sind geschätzt. Miss und wiege das fertige Paket nach.</p>
+    <div class="unten"><button type="button" class="k2" id="kopieren">Text kopieren</button><button type="button" class="k1" id="nachmessen">Gepackt, jetzt nachmessen</button></div>
+  </div></dialog>
+  <dialog id="hilfe" aria-labelledby="frage-titel"><div class="dlg" id="frage"></div></dialog>
+</body>
 </html>
